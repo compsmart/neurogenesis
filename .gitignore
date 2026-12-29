@@ -7,3 +7,5 @@ __pycache__/
 node_modules/
 adaptive/quick.json
 adaptive/local-*.json
+neurogenesis-english-memory*.json
+english/local-*.json

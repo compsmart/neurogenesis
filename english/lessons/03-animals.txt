@@ -1,0 +1,6 @@
+A robin is a bird.
+Birds are animals.
+Animals need water.
+Birds can fly.
+Penguins are birds.
+Penguins cannot fly.

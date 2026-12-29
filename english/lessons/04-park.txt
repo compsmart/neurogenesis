@@ -1,0 +1,4 @@
+Lumi is a robin.
+Pico is a penguin.
+The bench is under the tree.
+The tree is in the park.

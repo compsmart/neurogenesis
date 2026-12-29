@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroGenesis · English lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16332f;background:#f8f8f3;font:15px/1.5 system-ui,sans-serif}
+body,button,textarea,input{font-family:system-ui,sans-serif}button,textarea,input{color:inherit;font-size:15px}button{cursor:pointer;border:1px solid #d5ddd6;border-radius:11px;padding:10px 15px;background:#fff;font-size:14px;font-weight:600;line-height:1.35}
+button:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:progress}button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ee9f51;outline-offset:2px}
+.primary{color:white;background:#126659;border-color:#126659}button svg{width:18px;height:18px;vertical-align:-4px;margin-right:5px}
+.row,header,.brand{display:flex;align-items:center;gap:10px}.row,header{flex-wrap:wrap}.push{margin-left:auto}
+header{height:74px;padding:0 4vw;background:#fff;border-bottom:1px solid #dbe1db}.brand{gap:9px;letter-spacing:-.7px;font-size:20px;font-weight:700}
+.icon{display:inline-grid;place-items:center;background:#126659;width:36px;height:36px;border-radius:12px;flex-shrink:0}.icon svg{width:27px;height:27px}
+header .tag{border-left:1px solid #ccd7d3;padding-left:14px;margin-left:4px}
+.tag{color:#516f65;font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.5px}
+main{width:min(1200px,94%);margin:24px auto;display:grid;grid-template-columns:minmax(0,1.96fr) minmax(309px,1fr);gap:20px;height:calc(100dvh - 122px);min-height:570px}
+section,aside{min-width:0;border-radius:24px;display:flex;flex-direction:column;overflow:hidden}
+section{background:white;border:1px solid #dae2dc;box-shadow:0 8px 30px #1f483505}
+aside{background:#113833;color:#fbfbf2;padding:25px;gap:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.3vw,42px);line-height:1.12;letter-spacing:-1.6px;font-weight:650}h2{font-size:21px;letter-spacing:-.55px}
+.chathead{padding:15px 24px;border-bottom:1px solid #edf1ed}
+#voice[aria-pressed=true]{background:#e2f5eb;border-color:#b3dac9;color:#125a4c}
+small,.small{font-size:13px;color:#577066}aside small,aside .tag,aside .small{color:#b4d2c8}
+#conversation{overflow:auto;flex:1;padding:20px 28px;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin}
+#start{margin:auto 0;padding:10px 0}
+#start p{max-width:49ch;margin:12px 0 22px;color:#587069;font-size:16px}
+#sample{background:#eff6f0;padding:20px;border-radius:17px;border:1px solid #d8e9de}
+#sample blockquote{margin:13px 0 18px;font:21px/1.38 Georgia,serif;color:#153f32}
+#sample .tag{color:#36684c}
+.bare{background:transparent;border:0;color:#316452;padding:6px 4px;font-size:13px}
+#composer{padding:0 22px 18px}
+#entry{padding:11px 10px 10px 15px;border-radius:17px;background:#fbfcf9;border:1px solid #ccd9ce;align-items:end;flex-wrap:nowrap}
+#entry:focus-within{border-color:#358878;box-shadow:0 0 0 3px #def3e9}
+#input{flex:1;border:0;outline:0;resize:none;min-width:0;line-height:1.5;background:transparent;padding:7px 0;height:65px;max-height:130px}
+#send{width:43px;height:43px;padding:0;border-radius:13px}#send svg{width:21px;height:21px;margin:0}
+#choices{margin:10px 0;gap:6px}#choices button{font-size:13px;padding:7px 11px;border-radius:25px;color:#29685c}
+#status{font-size:12px;min-height:18px;margin-top:8px;color:#62766e}
+.msg{max-width:94%;overflow-wrap:anywhere;white-space:pre-wrap;flex-shrink:0}
+.mine{align-self:flex-end;background:#e4f2e9;border-radius:16px 16px 3px 16px;padding:13px 17px}
+.theirs{display:flex;gap:10px}.theirs .icon{width:30px;height:30px;border-radius:10px}.theirs .icon svg{width:22px}
+.body{padding-top:2px;min-width:0}.body p{font-size:16px}.body .row{margin-top:5px;gap:9px}
+details{font-size:13px;white-space:normal;max-width:100%;margin-top:5px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;color:#226655}ol{margin:8px 0;padding-left:22px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid #33605a;border-bottom:1px solid #33605a;padding:15px 0}
+#stats b{font-size:25px;font-weight:550;display:block;font-variant-numeric:tabular-nums;color:#c0f1d0}
+aside button{background:#204a44;color:#f3fff7;border:1px solid #41655f;font-size:13px;padding:8px 11px}
+aside .bare{color:#c3e3da}
+#feed{overflow-y:auto;min-height:112px;flex:1;scrollbar-width:thin}
+#feed .item{border-bottom:1px solid #31534f;padding:12px 0;display:flex;align-items:start;gap:10px;font-size:14px;overflow-wrap:anywhere}
+.item span{flex:1}#feed .item button{padding:0 6px;font-size:18px}
+#empty{margin:20px 0;color:#c0d8cf}
+#filter{width:100%;padding:10px 13px;border-radius:10px;background:#082a2655;border:1px solid #42645e;font-size:14px;color:#f7fff8}
+#filter::placeholder{color:#a7c8be}
+#memoryFoot{border-top:1px solid #41625c;padding-top:14px}.warning{color:#f6bf8c!important}
+dialog{background:#fcfdf9;padding:26px;max-width:min(550px,94vw);width:100%;border:0;border-radius:20px;box-shadow:0 30px 90px #0e2b2333;color:#193d34}
+dialog::backdrop{background:#05231eb0}dialog p{margin:12px 0}dialog textarea{width:100%;resize:vertical;min-height:150px;padding:14px;border:1px solid #b9c9c1;border-radius:12px;line-height:1.5}
+dialog .row{margin-top:12px}#files{max-width:100%;font-size:14px}#fileinfo{overflow-wrap:anywhere}
+#memoryOpen{display:none}
+[hidden]{display:none!important}
+@media(max-width:840px){header{height:64px;padding:0 3%;gap:7px}.brand{font-size:17px}.brand .icon{width:30px;height:30px}.tag.wide,.wide{display:none}header button{padding:8px;font-size:13px}main{display:flex;flex-direction:column;height:auto;min-height:0;margin:10px auto;gap:14px}section{height:calc(100dvh - 84px);min-height:510px}aside{height:580px}section,aside{border-radius:18px}#conversation{padding:12px 16px;gap:14px}#composer{padding:0 12px 12px}#memoryOpen{display:inline-block}#sample{padding:14px}#sample blockquote{font-size:18px}#start p{font-size:14px;margin:10px 0 16px}.chathead{padding:9px 14px}#input{font-size:16px;height:48px}#choices{gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}#choices button{white-space:nowrap}h1{font-size:28px}.chathead button{font-size:12px}#entry{padding:8px 8px 8px 11px}}
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 32 32"><g stroke="#c3f4cc" stroke-width="1.8" fill="#c3f4cc"><path fill="none" d="M6 9L16 16L7 24M16 16L24 6M16 16L25 24M16 16V4"/><circle cx="6" cy="9" r="2"/><circle cx="7" cy="24" r="2"/><circle cx="25" cy="24" r="2"/><circle cx="24" cy="6" r="2"/><circle cx="16" cy="16" r="3.3"/><circle cx="16" cy="4" r="1.5"/></g></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></g></symbol>
+</defs></svg>
+<header><div class="brand"><span class="icon"><svg><use href="#mark"/></svg></span>NeuroGenesis</div>
+<span class="tag wide">English lab · 03</span>
+<button class="push" id="help">Guide</button><button id="open" class="primary">Read text</button>
+</header>
+<main><section><div class="row chathead"><span class="tag">Conversation</span><button class="push bare" id="memoryOpen">Memory</button><button id="voice" class="push" aria-pressed="false"><svg><use href="#speaker"/></svg><span id="voiceText">Voice off</span></button></div>
+<div id="conversation" role="log" aria-live="polite">
+<div id="start"><h1>Teach me in English.</h1><p>I can read short passages, connect facts and explain my answers. Give me a lesson or try this one.</p>
+<div id="sample"><div class="row"><span class="tag" id="topic"></span><button class="push bare" id="next">Next example ↻</button></div>
+<blockquote id="quote"></blockquote><button class="primary" id="demo">Teach this lesson</button></div>
+</div></div>
+<form id="composer"><div id="choices" class="row"></div><div class="row" id="entry"><textarea id="input" placeholder="Teach a fact or ask a question…" aria-label="Message" maxlength="100000"></textarea>
+<button id="send" class="primary" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11L12 4L19 11"/></svg></button></div>
+<div id="status" role="status">Enter to send · Shift + Enter for a new line</div>
+</form>
+</section>
+<aside id="memory"><div class="row"><h2>Memory</h2><button class="push" id="back">New chat</button></div>
+<div id="stats"><div><b id="facts">0</b><small>Facts</small></div><div><b id="rules">0</b><small>Rules</small></div><div><b id="spikes">0</b><small>Last spikes</small></div></div>
+<div class="row"><span class="tag">What I’ve read</span><button class="bare push" id="reset">Clear all</button></div>
+<input id="filter" type="search" placeholder="Search memory" aria-label="Search memory">
+<div id="feed"></div>
+<div id="memoryFoot"><div class="row"><button id="save">Save memory</button><button id="load">Load memory</button><input id="upload" type="file" accept=".json" hidden></div></div>
+<small id="stored"></small>
+</aside></main>
+<dialog id="reader"><div class="row"><h2>Read a passage</h2><button class="push bare" id="close">Close</button></div>
+<p>Use short English sentences. Paste a passage or choose up to 24 plain text files. Separate files can be read in parallel.</p>
+<textarea id="book" maxlength="100000" placeholder="Tess lives in Lisbon. Lisbon is in Portugal." aria-label="Reading text"></textarea>
+<input type="file" id="files" multiple accept=".txt,text/plain">
+<p id="fileinfo" class="small">Up to 100,000 characters per text. Existing facts take priority if files disagree. Teach a correction in the chat.</p>
+<div class="row"><button id="example" class="bare">Insert a sample</button><button class="primary push" id="read">Read and learn</button></div>
+</dialog>
+<dialog id="manual"><h2>English lab 03</h2>
+<p>This is a small experimental reader. It starts without world facts. Teach short statements about people, classes, actions, locations or properties. Check its evidence. It can misread complex English.</p>
+<p><strong>Try a question</strong><br>“Mia is a baker. She lives in York.”<br>“Where does Mia live?” Then ask “Why?”</p>
+<p><strong>Teach a rule</strong><br>“If someone has a ticket, they can enter.”<br>“Ravi has a ticket.” Then ask “Can Ravi enter?”</p>
+<p><strong>Correct a statement</strong><br>Send “Actually, Mia lives in Bath.” or remove an entry with ×. Multiple preferences can coexist. An absent fact is unknown.</p>
+<p class="small">Facts use adaptive binding cells. Two small spiking models score paths and assemble clauses. Parsing, rule search and conversation controls are programmed. Last spikes counts predictor and decoder spikes for the latest reply. Speech needs a local English browser voice. Your reading stays on this device.</p>
+<button class="primary" id="ok">Back to the lab</button></dialog>
+<script id="engine">__ENGINE__</script>
+<script>__APP__</script></body></html>

@@ -1,0 +1,94 @@
+{
+  "direct": {
+    "total": 64,
+    "correct": 64,
+    "skips": 0,
+    "failures": []
+  },
+  "updated": {
+    "total": 64,
+    "correct": 64,
+    "skips": 0,
+    "failures": []
+  },
+  "fourEdges": {
+    "total": 64,
+    "correct": 64,
+    "skips": 0,
+    "failures": []
+  },
+  "unrelated": {
+    "total": 64,
+    "correct": 64,
+    "skips": 0,
+    "failures": []
+  },
+  "negative": {
+    "total": 64,
+    "correct": 64,
+    "skips": 0,
+    "failures": []
+  },
+  "twoRules": {
+    "total": 64,
+    "correct": 64,
+    "skips": 0,
+    "failures": []
+  },
+  "mixed": {
+    "total": 20,
+    "correct": 13,
+    "skips": 5,
+    "failures": [
+      {
+        "story": "Mira has two pens. She gives one to Rob.",
+        "question": "How many pens does Mira have now?",
+        "expected": "Mira has one pen.",
+        "actual": "I didn’t understand that question. Try “What does Max need?” or “Where is Max?”"
+      },
+      {
+        "story": "Before the rain, Lina left the park.",
+        "question": "When did Lina leave the park?",
+        "expected": "Lina left before the rain.",
+        "actual": "I didn’t understand that question. Try “What does Max need?” or “Where is Max?”"
+      },
+      {
+        "story": "A fruit that grows on this tree is a plum.",
+        "question": "What fruit grows on this tree?",
+        "expected": "A plum grows on this tree.",
+        "actual": "I didn’t understand that question. Try “What does Max need?” or “Where is Max?”"
+      },
+      {
+        "story": "Jules lives in York. Priya lives in York.",
+        "question": "Do Jules and Priya live in the same city?",
+        "expected": "Yes, they live in York.",
+        "actual": "I didn’t understand that question. Try “What does Max need?” or “Where is Max?”"
+      },
+      {
+        "story": "The green pen is longer than the blue pen. The blue pen is longer than the red pen.",
+        "question": "Which pen is longest?",
+        "expected": "The green pen is longest.",
+        "actual": "I didn’t understand that question. Try “What does Max need?” or “Where is Max?”"
+      },
+      {
+        "story": "The fox ran away because it heard a noise.",
+        "question": "Why did the fox run away?",
+        "expected": "It heard a noise.",
+        "actual": "I didn’t understand that question. Try “What does Max need?” or “Where is Max?”"
+      },
+      {
+        "story": "Pia left the keys on the table and ran upstairs.",
+        "question": "Where are the keys?",
+        "expected": "The keys are on the table.",
+        "actual": "I don’t know yet. Can you teach me?"
+      }
+    ]
+  },
+  "readers": {
+    "workers": 4,
+    "accepted": 17,
+    "same": true,
+    "serialMs": 3.61,
+    "parallelMs": 318.8
+  }
+}

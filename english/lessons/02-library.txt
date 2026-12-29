@@ -1,0 +1,2 @@
+If someone has a library card, they can enter the library.
+If someone can enter the library, they can borrow books.
