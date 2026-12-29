@@ -1,0 +1,5531 @@
+{
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "plan": "50d2431045647ce55f5ae5471266d2f14a11d2b5aade501ebc8f7d23fdd85844",
+  "dev": false,
+  "curve": {
+    "v3": [
+      {
+        "stage": 0,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 1,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 5,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 6,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 10,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 100,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 1000,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": "labelled",
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": "incompatible",
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      }
+    ],
+    "v4": [
+      {
+        "stage": 0,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 1,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 5,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 6,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 10,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 100,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": 1000,
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": "labelled",
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      },
+      {
+        "stage": "incompatible",
+        "direct": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "inference": {
+          "correct": 100,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "reverse": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 100
+        }
+      }
+    ]
+  },
+  "retention": {
+    "result": [
+      {
+        "stage": "start",
+        "scores": [
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          }
+        ]
+      },
+      {
+        "stage": 1,
+        "scores": [
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "scores": [
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "scores": [
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 32
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "scores": [
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          }
+        ]
+      },
+      {
+        "stage": "one exception",
+        "scores": [
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          }
+        ]
+      },
+      {
+        "stage": "two exceptions",
+        "scores": [
+          {
+            "correct": 0,
+            "wrong": 1,
+            "abstain": 31
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 0
+          }
+        ]
+      }
+    ],
+    "directException": false,
+    "lengths": [
+      {
+        "d": 2,
+        "score": {
+          "correct": 16,
+          "wrong": 0,
+          "abstain": 0
+        }
+      },
+      {
+        "d": 3,
+        "score": {
+          "correct": 16,
+          "wrong": 0,
+          "abstain": 0
+        }
+      },
+      {
+        "d": 4,
+        "score": {
+          "correct": 16,
+          "wrong": 0,
+          "abstain": 0
+        }
+      },
+      {
+        "d": 5,
+        "score": {
+          "correct": 16,
+          "wrong": 0,
+          "abstain": 0
+        }
+      },
+      {
+        "d": 6,
+        "score": {
+          "correct": 16,
+          "wrong": 0,
+          "abstain": 0
+        }
+      },
+      {
+        "d": 7,
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 16
+        }
+      }
+    ],
+    "afterSecond": null,
+    "snapshot": [
+      {
+        "left": "cmp:taller",
+        "right": "cmp:taller",
+        "out": "cmp:taller",
+        "yes": 8,
+        "no": 1,
+        "n": 9,
+        "weight": 0.8181818181818182,
+        "positive": true,
+        "active": true
+      },
+      {
+        "left": "v:own",
+        "right": "v:contain",
+        "out": "v:hold",
+        "yes": 8,
+        "no": 0,
+        "n": 8,
+        "weight": 0.9,
+        "positive": true,
+        "active": true
+      },
+      {
+        "left": "v:watch",
+        "right": "v:chase",
+        "out": "v:trust",
+        "yes": 0,
+        "no": 8,
+        "n": 8,
+        "weight": 0.9,
+        "positive": false,
+        "active": true
+      },
+      {
+        "left": "cmp:flinter",
+        "right": "cmp:flinter",
+        "out": "cmp:flinter",
+        "yes": 8,
+        "no": 0,
+        "n": 8,
+        "weight": 0.9,
+        "positive": true,
+        "active": true
+      }
+    ],
+    "duplicate": [
+      {
+        "left": "cmp:taller",
+        "right": "cmp:taller",
+        "out": "cmp:taller",
+        "yes": 1,
+        "no": 0,
+        "n": 1,
+        "weight": 0.6666666666666666,
+        "positive": true,
+        "active": false
+      }
+    ]
+  },
+  "active": [
+    {
+      "seed": 41001,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 48,
+            "wrong": 0,
+            "abstain": 16
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 40,
+            "wrong": 0,
+            "abstain": 24
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41002,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 48,
+            "wrong": 0,
+            "abstain": 16
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41003,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 56,
+            "wrong": 0,
+            "abstain": 8
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 40,
+            "wrong": 0,
+            "abstain": 24
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41004,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 56,
+            "wrong": 0,
+            "abstain": 8
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 48,
+            "wrong": 0,
+            "abstain": 16
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41005,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 40,
+            "wrong": 0,
+            "abstain": 24
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41006,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 40,
+            "wrong": 0,
+            "abstain": 24
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41007,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 56,
+            "wrong": 0,
+            "abstain": 8
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 40,
+            "wrong": 0,
+            "abstain": 24
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41008,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 48,
+            "wrong": 0,
+            "abstain": 16
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41009,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 56,
+            "wrong": 0,
+            "abstain": 8
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 56,
+            "wrong": 0,
+            "abstain": 8
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41010,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 56,
+            "wrong": 0,
+            "abstain": 8
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41011,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 48,
+            "wrong": 0,
+            "abstain": 16
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    },
+    {
+      "seed": 41012,
+      "active": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 16,
+            "wrong": 0,
+            "abstain": 48
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 32,
+            "wrong": 0,
+            "abstain": 32
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 64,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "random": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "rotate": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ],
+      "block": [
+        {
+          "paid": 0,
+          "stable": {
+            "correct": 0,
+            "wrong": 0,
+            "abstain": 64
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 12,
+          "stable": {
+            "correct": 8,
+            "wrong": 0,
+            "abstain": 56
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 24,
+          "stable": {
+            "correct": 24,
+            "wrong": 0,
+            "abstain": 40
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        },
+        {
+          "paid": 48,
+          "stable": {
+            "correct": 48,
+            "wrong": 0,
+            "abstain": 16
+          },
+          "unreliable": {
+            "answered": 0,
+            "abstain": 32
+          }
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "seed": 51001,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 7,
+          "shortest": 3,
+          "unplanned": 25
+        },
+        {
+          "stage": 72,
+          "coverage": 63,
+          "success": 29,
+          "shortest": 26,
+          "unplanned": 3
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 5,
+          "shortest": 2,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 9,
+          "shortest": 1,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 45,
+          "success": 23,
+          "shortest": 12,
+          "unplanned": 9
+        },
+        {
+          "stage": 144,
+          "coverage": 59,
+          "success": 31,
+          "shortest": 21,
+          "unplanned": 1
+        },
+        {
+          "stage": "changed",
+          "coverage": 59,
+          "success": 3,
+          "shortest": 1,
+          "unplanned": 1
+        }
+      ]
+    },
+    {
+      "seed": 51002,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 7,
+          "shortest": 2,
+          "unplanned": 25
+        },
+        {
+          "stage": 72,
+          "coverage": 59,
+          "success": 32,
+          "shortest": 25,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 19,
+          "success": 3,
+          "shortest": 1,
+          "unplanned": 29
+        },
+        {
+          "stage": 72,
+          "coverage": 44,
+          "success": 27,
+          "shortest": 15,
+          "unplanned": 5
+        },
+        {
+          "stage": 144,
+          "coverage": 53,
+          "success": 27,
+          "shortest": 22,
+          "unplanned": 5
+        },
+        {
+          "stage": "changed",
+          "coverage": 53,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 5
+        }
+      ]
+    },
+    {
+      "seed": 51003,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 22,
+          "success": 5,
+          "shortest": 5,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 56,
+          "success": 32,
+          "shortest": 24,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 16,
+          "success": 2,
+          "shortest": 2,
+          "unplanned": 30
+        },
+        {
+          "stage": 72,
+          "coverage": 35,
+          "success": 17,
+          "shortest": 10,
+          "unplanned": 15
+        },
+        {
+          "stage": 144,
+          "coverage": 48,
+          "success": 24,
+          "shortest": 16,
+          "unplanned": 8
+        },
+        {
+          "stage": "changed",
+          "coverage": 48,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 8
+        }
+      ]
+    },
+    {
+      "seed": 51004,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 14,
+          "shortest": 5,
+          "unplanned": 18
+        },
+        {
+          "stage": 72,
+          "coverage": 64,
+          "success": 32,
+          "shortest": 28,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 17,
+          "success": 6,
+          "shortest": 3,
+          "unplanned": 26
+        },
+        {
+          "stage": 72,
+          "coverage": 42,
+          "success": 19,
+          "shortest": 9,
+          "unplanned": 13
+        },
+        {
+          "stage": 144,
+          "coverage": 60,
+          "success": 29,
+          "shortest": 27,
+          "unplanned": 3
+        },
+        {
+          "stage": "changed",
+          "coverage": 60,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 3
+        }
+      ]
+    },
+    {
+      "seed": 51005,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 12,
+          "shortest": 2,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 22,
+          "success": 12,
+          "shortest": 1,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 38,
+          "success": 18,
+          "shortest": 10,
+          "unplanned": 14
+        },
+        {
+          "stage": 144,
+          "coverage": 58,
+          "success": 29,
+          "shortest": 25,
+          "unplanned": 3
+        },
+        {
+          "stage": "changed",
+          "coverage": 58,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 3
+        }
+      ]
+    },
+    {
+      "seed": 51006,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 4,
+          "shortest": 2,
+          "unplanned": 28
+        },
+        {
+          "stage": 72,
+          "coverage": 62,
+          "success": 32,
+          "shortest": 24,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 21,
+          "success": 8,
+          "shortest": 3,
+          "unplanned": 24
+        },
+        {
+          "stage": 72,
+          "coverage": 41,
+          "success": 20,
+          "shortest": 10,
+          "unplanned": 12
+        },
+        {
+          "stage": 144,
+          "coverage": 63,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 63,
+          "success": 4,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51007,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 10,
+          "shortest": 6,
+          "unplanned": 22
+        },
+        {
+          "stage": 72,
+          "coverage": 55,
+          "success": 24,
+          "shortest": 19,
+          "unplanned": 8
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 5,
+          "shortest": 3,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 40,
+          "success": 18,
+          "shortest": 15,
+          "unplanned": 14
+        },
+        {
+          "stage": 144,
+          "coverage": 59,
+          "success": 32,
+          "shortest": 22,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 59,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51008,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 9,
+          "shortest": 5,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 58,
+          "success": 27,
+          "shortest": 25,
+          "unplanned": 5
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 19,
+          "success": 8,
+          "shortest": 4,
+          "unplanned": 24
+        },
+        {
+          "stage": 72,
+          "coverage": 39,
+          "success": 24,
+          "shortest": 9,
+          "unplanned": 8
+        },
+        {
+          "stage": 144,
+          "coverage": 50,
+          "success": 24,
+          "shortest": 18,
+          "unplanned": 8
+        },
+        {
+          "stage": "changed",
+          "coverage": 50,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 8
+        }
+      ]
+    },
+    {
+      "seed": 51009,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 10,
+          "shortest": 8,
+          "unplanned": 22
+        },
+        {
+          "stage": 72,
+          "coverage": 58,
+          "success": 23,
+          "shortest": 20,
+          "unplanned": 9
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 5,
+          "shortest": 1,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 40,
+          "success": 15,
+          "shortest": 12,
+          "unplanned": 17
+        },
+        {
+          "stage": 144,
+          "coverage": 54,
+          "success": 16,
+          "shortest": 16,
+          "unplanned": 16
+        },
+        {
+          "stage": "changed",
+          "coverage": 54,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 16
+        }
+      ]
+    },
+    {
+      "seed": 51010,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 12,
+          "shortest": 4,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 63,
+          "success": 32,
+          "shortest": 23,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 17,
+          "success": 7,
+          "shortest": 1,
+          "unplanned": 25
+        },
+        {
+          "stage": 72,
+          "coverage": 44,
+          "success": 26,
+          "shortest": 17,
+          "unplanned": 6
+        },
+        {
+          "stage": 144,
+          "coverage": 54,
+          "success": 31,
+          "shortest": 22,
+          "unplanned": 1
+        },
+        {
+          "stage": "changed",
+          "coverage": 54,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 1
+        }
+      ]
+    },
+    {
+      "seed": 51011,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 9,
+          "shortest": 4,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 57,
+          "success": 25,
+          "shortest": 20,
+          "unplanned": 7
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 14,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 31
+        },
+        {
+          "stage": 72,
+          "coverage": 34,
+          "success": 12,
+          "shortest": 6,
+          "unplanned": 20
+        },
+        {
+          "stage": 144,
+          "coverage": 47,
+          "success": 21,
+          "shortest": 11,
+          "unplanned": 11
+        },
+        {
+          "stage": "changed",
+          "coverage": 47,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 11
+        }
+      ]
+    },
+    {
+      "seed": 51012,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 11,
+          "shortest": 4,
+          "unplanned": 21
+        },
+        {
+          "stage": 72,
+          "coverage": 57,
+          "success": 30,
+          "shortest": 23,
+          "unplanned": 2
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 21,
+          "success": 12,
+          "shortest": 8,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 42,
+          "success": 28,
+          "shortest": 21,
+          "unplanned": 4
+        },
+        {
+          "stage": 144,
+          "coverage": 54,
+          "success": 28,
+          "shortest": 26,
+          "unplanned": 4
+        },
+        {
+          "stage": "changed",
+          "coverage": 54,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 4
+        }
+      ]
+    },
+    {
+      "seed": 51013,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 5,
+          "shortest": 4,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 63,
+          "success": 32,
+          "shortest": 25,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 4,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 18,
+          "success": 6,
+          "shortest": 3,
+          "unplanned": 26
+        },
+        {
+          "stage": 72,
+          "coverage": 37,
+          "success": 16,
+          "shortest": 6,
+          "unplanned": 16
+        },
+        {
+          "stage": 144,
+          "coverage": 52,
+          "success": 22,
+          "shortest": 18,
+          "unplanned": 10
+        },
+        {
+          "stage": "changed",
+          "coverage": 52,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 10
+        }
+      ]
+    },
+    {
+      "seed": 51014,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 22,
+          "success": 10,
+          "shortest": 5,
+          "unplanned": 22
+        },
+        {
+          "stage": 72,
+          "coverage": 53,
+          "success": 22,
+          "shortest": 18,
+          "unplanned": 10
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 7,
+          "shortest": 6,
+          "unplanned": 25
+        },
+        {
+          "stage": 72,
+          "coverage": 27,
+          "success": 10,
+          "shortest": 8,
+          "unplanned": 22
+        },
+        {
+          "stage": 144,
+          "coverage": 42,
+          "success": 17,
+          "shortest": 13,
+          "unplanned": 15
+        },
+        {
+          "stage": "changed",
+          "coverage": 42,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 15
+        }
+      ]
+    },
+    {
+      "seed": 51015,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 7,
+          "shortest": 3,
+          "unplanned": 25
+        },
+        {
+          "stage": 72,
+          "coverage": 64,
+          "success": 32,
+          "shortest": 28,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 3,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 21,
+          "success": 11,
+          "shortest": 6,
+          "unplanned": 21
+        },
+        {
+          "stage": 72,
+          "coverage": 45,
+          "success": 22,
+          "shortest": 13,
+          "unplanned": 10
+        },
+        {
+          "stage": 144,
+          "coverage": 58,
+          "success": 28,
+          "shortest": 20,
+          "unplanned": 4
+        },
+        {
+          "stage": "changed",
+          "coverage": 58,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 4
+        }
+      ]
+    },
+    {
+      "seed": 51016,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 9,
+          "shortest": 5,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 57,
+          "success": 32,
+          "shortest": 21,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 21,
+          "success": 9,
+          "shortest": 2,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 47,
+          "success": 29,
+          "shortest": 11,
+          "unplanned": 3
+        },
+        {
+          "stage": 144,
+          "coverage": 62,
+          "success": 32,
+          "shortest": 22,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 62,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51017,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 31
+        },
+        {
+          "stage": 72,
+          "coverage": 58,
+          "success": 21,
+          "shortest": 17,
+          "unplanned": 11
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 14,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 31
+        },
+        {
+          "stage": 72,
+          "coverage": 40,
+          "success": 21,
+          "shortest": 13,
+          "unplanned": 11
+        },
+        {
+          "stage": 144,
+          "coverage": 46,
+          "success": 22,
+          "shortest": 14,
+          "unplanned": 10
+        },
+        {
+          "stage": "changed",
+          "coverage": 46,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 10
+        }
+      ]
+    },
+    {
+      "seed": 51018,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 11,
+          "shortest": 4,
+          "unplanned": 21
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 19,
+          "success": 12,
+          "shortest": 4,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 42,
+          "success": 23,
+          "shortest": 14,
+          "unplanned": 9
+        },
+        {
+          "stage": 144,
+          "coverage": 57,
+          "success": 27,
+          "shortest": 25,
+          "unplanned": 5
+        },
+        {
+          "stage": "changed",
+          "coverage": 57,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 5
+        }
+      ]
+    },
+    {
+      "seed": 51019,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 8,
+          "shortest": 3,
+          "unplanned": 24
+        },
+        {
+          "stage": 72,
+          "coverage": 59,
+          "success": 30,
+          "shortest": 26,
+          "unplanned": 2
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 21,
+          "success": 8,
+          "shortest": 5,
+          "unplanned": 24
+        },
+        {
+          "stage": 72,
+          "coverage": 38,
+          "success": 15,
+          "shortest": 8,
+          "unplanned": 17
+        },
+        {
+          "stage": 144,
+          "coverage": 52,
+          "success": 27,
+          "shortest": 19,
+          "unplanned": 5
+        },
+        {
+          "stage": "changed",
+          "coverage": 52,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 5
+        }
+      ]
+    },
+    {
+      "seed": 51020,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 10,
+          "shortest": 5,
+          "unplanned": 22
+        },
+        {
+          "stage": 72,
+          "coverage": 64,
+          "success": 32,
+          "shortest": 29,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 18,
+          "success": 9,
+          "shortest": 2,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 45,
+          "success": 32,
+          "shortest": 10,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 60,
+          "success": 32,
+          "shortest": 23,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 60,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51021,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 13,
+          "shortest": 4,
+          "unplanned": 19
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 32,
+          "shortest": 25,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 19,
+          "success": 10,
+          "shortest": 2,
+          "unplanned": 22
+        },
+        {
+          "stage": 72,
+          "coverage": 36,
+          "success": 24,
+          "shortest": 10,
+          "unplanned": 8
+        },
+        {
+          "stage": 144,
+          "coverage": 53,
+          "success": 26,
+          "shortest": 21,
+          "unplanned": 6
+        },
+        {
+          "stage": "changed",
+          "coverage": 53,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 6
+        }
+      ]
+    },
+    {
+      "seed": 51022,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 9,
+          "shortest": 3,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 30,
+          "shortest": 25,
+          "unplanned": 2
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 21,
+          "success": 9,
+          "shortest": 0,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 42,
+          "success": 26,
+          "shortest": 11,
+          "unplanned": 6
+        },
+        {
+          "stage": 144,
+          "coverage": 62,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 62,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51023,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 5,
+          "shortest": 3,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 64,
+          "success": 32,
+          "shortest": 28,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 19,
+          "success": 5,
+          "shortest": 2,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 45,
+          "success": 31,
+          "shortest": 16,
+          "unplanned": 1
+        },
+        {
+          "stage": 144,
+          "coverage": 64,
+          "success": 32,
+          "shortest": 27,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 64,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51024,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 15,
+          "shortest": 5,
+          "unplanned": 17
+        },
+        {
+          "stage": 72,
+          "coverage": 58,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 19,
+          "success": 8,
+          "shortest": 2,
+          "unplanned": 24
+        },
+        {
+          "stage": 72,
+          "coverage": 42,
+          "success": 24,
+          "shortest": 9,
+          "unplanned": 8
+        },
+        {
+          "stage": 144,
+          "coverage": 50,
+          "success": 26,
+          "shortest": 13,
+          "unplanned": 6
+        },
+        {
+          "stage": "changed",
+          "coverage": 50,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 6
+        }
+      ]
+    },
+    {
+      "seed": 51025,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 13,
+          "shortest": 8,
+          "unplanned": 19
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 29,
+          "shortest": 25,
+          "unplanned": 3
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 2,
+          "shortest": 2,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 12,
+          "shortest": 6,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 39,
+          "success": 17,
+          "shortest": 10,
+          "unplanned": 15
+        },
+        {
+          "stage": 144,
+          "coverage": 50,
+          "success": 26,
+          "shortest": 20,
+          "unplanned": 6
+        },
+        {
+          "stage": "changed",
+          "coverage": 50,
+          "success": 2,
+          "shortest": 2,
+          "unplanned": 6
+        }
+      ]
+    },
+    {
+      "seed": 51026,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 9,
+          "shortest": 3,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 63,
+          "success": 32,
+          "shortest": 29,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 22,
+          "success": 12,
+          "shortest": 2,
+          "unplanned": 20
+        },
+        {
+          "stage": 72,
+          "coverage": 49,
+          "success": 28,
+          "shortest": 15,
+          "unplanned": 4
+        },
+        {
+          "stage": 144,
+          "coverage": 61,
+          "success": 28,
+          "shortest": 22,
+          "unplanned": 4
+        },
+        {
+          "stage": "changed",
+          "coverage": 61,
+          "success": 2,
+          "shortest": 1,
+          "unplanned": 4
+        }
+      ]
+    },
+    {
+      "seed": 51027,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 22,
+          "success": 5,
+          "shortest": 3,
+          "unplanned": 27
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 30,
+          "shortest": 25,
+          "unplanned": 2
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 15,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 30
+        },
+        {
+          "stage": 72,
+          "coverage": 36,
+          "success": 15,
+          "shortest": 10,
+          "unplanned": 17
+        },
+        {
+          "stage": 144,
+          "coverage": 54,
+          "success": 30,
+          "shortest": 26,
+          "unplanned": 2
+        },
+        {
+          "stage": "changed",
+          "coverage": 54,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 2
+        }
+      ]
+    },
+    {
+      "seed": 51028,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 3,
+          "shortest": 1,
+          "unplanned": 29
+        },
+        {
+          "stage": 72,
+          "coverage": 63,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 7,
+          "shortest": 5,
+          "unplanned": 25
+        },
+        {
+          "stage": 72,
+          "coverage": 51,
+          "success": 31,
+          "shortest": 20,
+          "unplanned": 1
+        },
+        {
+          "stage": 144,
+          "coverage": 57,
+          "success": 31,
+          "shortest": 22,
+          "unplanned": 1
+        },
+        {
+          "stage": "changed",
+          "coverage": 57,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 1
+        }
+      ]
+    },
+    {
+      "seed": 51029,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 9,
+          "shortest": 5,
+          "unplanned": 23
+        },
+        {
+          "stage": 72,
+          "coverage": 60,
+          "success": 32,
+          "shortest": 26,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 17,
+          "success": 8,
+          "shortest": 3,
+          "unplanned": 24
+        },
+        {
+          "stage": 72,
+          "coverage": 40,
+          "success": 19,
+          "shortest": 12,
+          "unplanned": 13
+        },
+        {
+          "stage": 144,
+          "coverage": 52,
+          "success": 25,
+          "shortest": 17,
+          "unplanned": 7
+        },
+        {
+          "stage": "changed",
+          "coverage": 52,
+          "success": 2,
+          "shortest": 1,
+          "unplanned": 7
+        }
+      ]
+    },
+    {
+      "seed": 51030,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 22,
+          "success": 6,
+          "shortest": 3,
+          "unplanned": 26
+        },
+        {
+          "stage": 72,
+          "coverage": 58,
+          "success": 29,
+          "shortest": 20,
+          "unplanned": 3
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 2,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 17,
+          "success": 6,
+          "shortest": 3,
+          "unplanned": 26
+        },
+        {
+          "stage": 72,
+          "coverage": 46,
+          "success": 28,
+          "shortest": 16,
+          "unplanned": 4
+        },
+        {
+          "stage": 144,
+          "coverage": 54,
+          "success": 28,
+          "shortest": 19,
+          "unplanned": 4
+        },
+        {
+          "stage": "changed",
+          "coverage": 54,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 4
+        }
+      ]
+    },
+    {
+      "seed": 51031,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 24,
+          "success": 4,
+          "shortest": 3,
+          "unplanned": 28
+        },
+        {
+          "stage": 72,
+          "coverage": 62,
+          "success": 32,
+          "shortest": 25,
+          "unplanned": 0
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 3,
+          "shortest": 1,
+          "unplanned": 29
+        },
+        {
+          "stage": 72,
+          "coverage": 45,
+          "success": 30,
+          "shortest": 14,
+          "unplanned": 2
+        },
+        {
+          "stage": 144,
+          "coverage": 60,
+          "success": 32,
+          "shortest": 22,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 60,
+          "success": 1,
+          "shortest": 0,
+          "unplanned": 0
+        }
+      ]
+    },
+    {
+      "seed": 51032,
+      "directed": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 23,
+          "success": 15,
+          "shortest": 6,
+          "unplanned": 17
+        },
+        {
+          "stage": 72,
+          "coverage": 62,
+          "success": 31,
+          "shortest": 26,
+          "unplanned": 1
+        },
+        {
+          "stage": 144,
+          "coverage": 72,
+          "success": 32,
+          "shortest": 32,
+          "unplanned": 0
+        },
+        {
+          "stage": "changed",
+          "coverage": 72,
+          "success": 1,
+          "shortest": 1,
+          "unplanned": 0
+        }
+      ],
+      "random": [
+        {
+          "stage": 0,
+          "coverage": 0,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 32
+        },
+        {
+          "stage": 24,
+          "coverage": 20,
+          "success": 15,
+          "shortest": 4,
+          "unplanned": 17
+        },
+        {
+          "stage": 72,
+          "coverage": 40,
+          "success": 25,
+          "shortest": 10,
+          "unplanned": 7
+        },
+        {
+          "stage": 144,
+          "coverage": 53,
+          "success": 28,
+          "shortest": 22,
+          "unplanned": 4
+        },
+        {
+          "stage": "changed",
+          "coverage": 53,
+          "success": 0,
+          "shortest": 0,
+          "unplanned": 4
+        }
+      ]
+    }
+  ]
+}

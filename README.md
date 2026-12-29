@@ -2,6 +2,14 @@
 
 NeuroGenesis is a research project on learning through local feedback, working memory and spiking circuits. The experiments ask when a system can reuse what it learned to answer a new question. Each lab runs offline and exposes the mechanisms behind its answers.
 
+## Try learning from experience
+
+[Download the Lab 04 HTML file](https://raw.githubusercontent.com/compsmart/neurogenesis/main/NeuroGenesis-Growth.html) and open it locally. Choose **Read 6 cases** to see a comparison rule form from plain statements. Add a counterexample or teach a different pattern. Switch to **Explore** to watch an agent learn which doors lead to which rooms.
+
+The reader answered 100/100 held-out comparisons after six complete cases, the programmed minimum. The explorer solved 1,024/1,024 routes after mapping its worlds and only 33/1,024 when the layouts changed. These are separate experiments. The rule search and route planner are programmed.
+
+[Lab 04 guide and failures](growth/README.md) · [Evaluation plan](growth/PLAN.md) · [Per-seed results](growth/results.json)
+
 ## Try the English lab
 
 [Download the Lab 03 HTML file](https://raw.githubusercontent.com/compsmart/neurogenesis/main/NeuroGenesis-English.html) and open it locally. Pick **Teach this lesson** and ask “Does Max need food?” Open **Evidence** to inspect the sentences supporting the answer. Use **Read text** to teach your own facts or load the four [sample texts](english/lessons/) together.
@@ -43,7 +51,9 @@ From the repository root, verify both archived GPU runs and the earlier validati
 python adaptive/verify.py
 python validate/verify.py
 node adaptive/test_circuit.js
-node --test test.js ui.test.js english/test.js
+node --test test.js ui.test.js english/test.js growth/test.js
+node growth/evaluate.js > growth/local-results.json
+node growth/summary.js growth/local-results.json
 ```
 
 For the Python mechanism tests and retraining, install PyTorch 2.5.1 for your platform. Follow the [CPU and CUDA instructions](adaptive/README.md#reproduce). These commands use local hardware. The repository includes the trained weights, per-world test outcomes, experiment logs and checksums.
@@ -52,6 +62,7 @@ For the Python mechanism tests and retraining, install PyTorch 2.5.1 for your pl
 
 | Experiment | Entry point | Evidence |
 |---|---|---|
+| Lab 04 · Learning from experience | [Offline lab](NeuroGenesis-Growth.html) and [learner](growth/learner.js) | [Evidence, controls and limitations](growth/README.md) |
 | Lab 03 · English | [Standalone HTML](NeuroGenesis-English.html) and [reading engine](english/mind.js) | [Course, tests and limitations](english/README.md) |
 | Lab 02 · Adaptive memory | [Standalone HTML](NeuroGenesis-Adaptive.html) and [PyTorch source](adaptive/experiment.py) | [Memory, transfer, baselines and performance](adaptive/RESULTS.md) |
 | Lab 01 · Delayed cues | [Open index.html locally](index.html) and [inspect the circuit](brain.js) | [Model and limitations](LAB.md) and [per-seed results](results.json) |

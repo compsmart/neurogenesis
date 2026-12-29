@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroGenesis · Learning lab</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#162f2e;--muted:#506665;--border:#d3ddd6;--accent:#11695d;--dark:#113735;--mint:#baf6d1;--amber:#ffd484;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1210px;margin:auto;padding:0 4% 46px}
+header,nav,.line,.actions,.stat{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.line{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;font-size:21px;font-weight:700;letter-spacing:-.9px;gap:10px}
+.logo{width:32px;height:32px}small,.tag,.kicker{font:600 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+header small{color:var(--accent)}h1,h2,p{margin:0}h1{font:normal clamp(34px,4.1vw,58px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:30px 0 12px}
+h2{font-size:22px;letter-spacing:-.7px}p{color:var(--muted)}.intro{max-width:780px;font-size:17px}nav{margin:23px 0 18px;gap:0;border-bottom:1px solid var(--border)}
+button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border-radius:9px;padding:10px 15px;border:1px solid #b9cbc4;background:white;font-size:14px;font-weight:600}
+button:hover{background:#e9f7ec}button:disabled{opacity:.57;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover{background:#064e45}
+:focus-visible{outline:3px solid #e7a334;outline-offset:2px}nav button{background:none;border-radius:0;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:12px 21px;font-size:16px}
+nav [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{border:1px solid var(--border);background:#fff;border-radius:19px;padding:23px;min-width:0}
+.dark{background:var(--dark);color:white;border-color:transparent;overflow:hidden}
+.dark p{color:#c5ddd6}.dark small{color:var(--mint)}.tag{background:#e5f5e8;border-radius:5px;padding:4px 8px;color:var(--accent)}
+.dark .tag{background:#27504b;color:var(--mint)}
+.kicker{color:var(--accent);display:block;margin-bottom:8px}.card p{margin:6px 0 14px;font-size:15px}
+#answer{font:normal 28px/1.2 Georgia,serif;display:block;overflow-wrap:anywhere;margin:17px 0 10px}
+#sources{padding-left:21px;color:#dbece5;font-size:14px;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+input,textarea{border:1px solid #b5c9c3;width:100%;border-radius:9px;padding:12px;background:#fcfcf9}
+textarea{resize:vertical;min-height:102px}input{min-width:0;flex:1}.dark input{background:#244947;color:white;border-color:#6e9690}
+form{display:flex;gap:8px;margin-top:15px}.dark button{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+.dark button:hover{background:white}.stat{margin:20px 0 0;padding-top:17px;border-top:1px solid #47716b;gap:21px;font-size:13px;color:#c5ddd6}
+.stat b{color:white;font:600 22px var(--mono);margin-right:5px}
+.line+.actions,.actions+.actions{margin-top:10px}details{border-top:1px solid var(--border);padding-top:14px;margin-top:18px}summary{cursor:pointer;font-weight:600}
+.rule{padding:10px 0;overflow-wrap:anywhere}.rule strong{font-size:15px}.track{background:#e5ece9;border-radius:6px;height:7px;margin:10px 0;overflow:hidden}.track div{height:100%;background:var(--accent)}
+#rules{max-height:226px;overflow:auto}#feedback,#state,#status,.note,.rule span{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#feedback{margin-top:16px}#verify{padding:14px;background:#eff7ed;border-radius:10px;margin-top:12px}
+#world svg{display:block;width:100%;margin:0 auto;max-height:410px}.legend{font-size:13px;color:#c5ddd6}.legend i{display:inline-block;width:10px;height:10px;border-radius:100%;margin:0 3px 0 8px;background:var(--mint)}
+#routeText{font:16px/1.58 var(--mono);margin-top:14px;overflow-wrap:anywhere}#routeText b{font-size:18px}
+footer{padding-top:21px;color:var(--muted);font-size:13px}label{display:block;font-size:14px;font-weight:600;margin:15px 0 7px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}.dark hr{border-color:#426661}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.card{padding:18px}header{padding:14px 0}.intro{font-size:15px}h1{margin-top:20px}nav{margin:13px 0}nav button{font-size:15px;padding:10px 13px}.brand{font-size:19px}.stat{gap:14px}.stat b{font-size:19px}.actions{gap:7px}button{padding:10px 12px}input{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#11695d"/><path d="M9 23L16 8L23 23M9 23L23 23" stroke="#baf6d1" fill="none" stroke-width="1.5"/><g fill="#baf6d1"><circle cx="9" cy="23" r="3"/><circle cx="23" cy="23" r="3"/><circle cx="16" cy="8" r="3"/></g></svg>NeuroGenesis</div><small>Lab 04 · Offline</small></header>
+<h1>Learning from experience</h1>
+<p class="intro">Teach a reader to connect facts, or let an agent explore an unfamiliar world. Both start without a solution. You can inspect each step.</p>
+<nav aria-label="Experiment"><button id="readingTab" aria-pressed="true">01 &nbsp; Read &amp; reason</button><button id="worldTab" aria-pressed="false">02 &nbsp; Explore</button></nav>
+<section class="grid" id="reading">
+<div class="card dark">
+<div class="line"><small>Live prediction</small><span class="tag" id="mode"></span></div>
+<form id="ask"><input id="question" aria-label="Ask the reader" value="Is Nova taller than Reed?" required maxlength="230"><button>Ask</button></form>
+<output id="answer" aria-live="polite"></output>
+<ol id="sources"></ol>
+<hr>
+<small id="memoryHeading">Starting facts</small>
+<p id="starting"></p>
+<div class="stat"><div><b id="facts">0</b><span id="factLabel">facts</span></div><div><b id="candidates">0</b><span id="patternLabel">patterns</span></div><div><b id="active">0</b>active</div></div>
+</div>
+<div class="card">
+<span class="kicker">Teach the reader</span>
+<h2>Can it connect the two facts?</h2>
+<p>Read six short cases about other people. Each gives the reader two comparisons and their outcome. The prediction updates as it learns.</p>
+<div class="actions"><button id="six" class="primary">Read 6 cases</button><button id="one">Read 1</button><button id="counter">Add exception</button></div>
+<div id="feedback" role="status"></div>
+<div id="rules"></div>
+<div id="verify" hidden><strong>The reader asks</strong><p id="verifyText"></p><div class="actions"><button id="yes">Yes</button><button id="no">No</button></div></div>
+<details id="custom"><summary>Teach your own facts</summary>
+<p>Use simple statements. Try “Eli owns Kit. Kit contains Jade. Eli holds Jade.” Repeat the pattern with different names.</p>
+<textarea id="lesson" aria-label="Your lesson" maxlength="100000" placeholder="One fact per sentence"></textarea>
+<div class="actions"><button id="read" class="primary">Read text</button><button id="empty">Start empty</button></div></details>
+<details><summary>Inspect memory</summary><p class="note">One vote per starting subject. Activation requires six votes and at least 80% after smoothing. Adding one vote to each side prevents certainty from a few examples.</p>
+<div class="actions"><button id="save">Export</button><button id="load">Import</button><input type="file" id="file" accept=".json" hidden><button id="reset">Reset demo</button></div>
+<ol id="memory" style="max-height:210px;overflow:auto;overflow-wrap:anywhere"></ol></details>
+</div>
+</section>
+<section class="grid" id="navigation" hidden>
+<div class="card dark">
+<div class="line"><small>Learned map</small><span id="worldID" class="tag"></span></div>
+<div id="world"></div>
+<div class="legend"><i></i>Current room <i style="background:#ffd484"></i>Goal <i style="background:#6b938c"></i>Visited</div>
+<div class="stat"><div><b id="steps">0</b>steps</div><div><b id="coverage">0</b>of 72 moves known</div></div>
+</div>
+<div class="card">
+<span class="kicker">Explore and plan</span><h2>Where does each door lead?</h2>
+<p>There are 24 rooms and three doors in each. The agent can see where a door leads only after passing through it. Try the two strategies on the same map.</p>
+<label for="strategy">Exploration strategy</label>
+<select id="strategy"><option value="directed">Seek untried doors</option><option value="random">Pick at random</option></select>
+<p class="note">Changing strategy restarts exploration.</p>
+<div class="actions"><button id="step" class="primary">Step</button><button id="many">+24 steps</button><button id="fast">+144 steps</button></div>
+<hr>
+<label for="goal">Plan a route to room</label>
+<div class="actions"><select id="goal"></select><button id="travel" class="primary">Follow route</button></div>
+<div id="routeText" aria-live="polite"></div>
+<p id="state" role="status"></p>
+<div class="actions"><button id="again">Restart</button><button id="new">New map</button><button id="change">Move doors</button></div>
+<p class="note">Move doors keeps the old memory. The agent will update a wrong prediction when it tries that door.</p>
+</div>
+</section>
+<footer>Research prototype · Fixed English grammar and rule search · Fixed route planner · Memory stays in this tab until reset or closed. Export reader memory to keep it.</footer>
+</main>
+<script>__SCRIPTS__</script>
+</body>
+</html>

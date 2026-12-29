@@ -9,3 +9,5 @@ adaptive/quick.json
 adaptive/local-*.json
 neurogenesis-english-memory*.json
 english/local-*.json
+neurogenesis-growth-memory*.json
+growth/local-*.json

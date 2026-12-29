@@ -2,6 +2,8 @@
 
 ## Current evidence
 
+- [Lab 04](../growth/README.md) tests ordinary relational examples, active verification and navigation. The active policy outperformed fixed blocks on a synthetic budget test. The learned transition table failed after the environment changed. Next, compare recovery speed after a change and test whether an independent slow memory can preserve useful skills after fast memory removal.
+- [Lab 03](../english/README.md) adds restricted English, parallel input, explicit teaching and source traces. It needs a labelled demonstration to activate a comparison rule.
 - [Lab 01](../LAB.md) demonstrates delayed reward learning in a fixed circuit. The [counterbalanced audit](../validate/RESULTS.md) found that an explicit sharing rule gave the same benefit to a simple table.
 - [Lab 02](../adaptive/RESULTS.md) demonstrates bounded growth, long-delay recall and transfer on synthetic mappings. It executes a supplied sequence of steps. Selecting a plan independently remains open.
 - The memory retained all six older associations with twelve slots after learning six more. With eight slots, only two older associations remained per world. Scaling is limited by the slot budget and the dense implementation.

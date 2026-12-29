@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroGenesis · Learning lab</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#162f2e;--muted:#506665;--border:#d3ddd6;--accent:#11695d;--dark:#113735;--mint:#baf6d1;--amber:#ffd484;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1210px;margin:auto;padding:0 4% 46px}
+header,nav,.line,.actions,.stat{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.line{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;font-size:21px;font-weight:700;letter-spacing:-.9px;gap:10px}
+.logo{width:32px;height:32px}small,.tag,.kicker{font:600 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+header small{color:var(--accent)}h1,h2,p{margin:0}h1{font:normal clamp(34px,4.1vw,58px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:30px 0 12px}
+h2{font-size:22px;letter-spacing:-.7px}p{color:var(--muted)}.intro{max-width:780px;font-size:17px}nav{margin:23px 0 18px;gap:0;border-bottom:1px solid var(--border)}
+button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border-radius:9px;padding:10px 15px;border:1px solid #b9cbc4;background:white;font-size:14px;font-weight:600}
+button:hover{background:#e9f7ec}button:disabled{opacity:.57;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover{background:#064e45}
+:focus-visible{outline:3px solid #e7a334;outline-offset:2px}nav button{background:none;border-radius:0;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:12px 21px;font-size:16px}
+nav [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{border:1px solid var(--border);background:#fff;border-radius:19px;padding:23px;min-width:0}
+.dark{background:var(--dark);color:white;border-color:transparent;overflow:hidden}
+.dark p{color:#c5ddd6}.dark small{color:var(--mint)}.tag{background:#e5f5e8;border-radius:5px;padding:4px 8px;color:var(--accent)}
+.dark .tag{background:#27504b;color:var(--mint)}
+.kicker{color:var(--accent);display:block;margin-bottom:8px}.card p{margin:6px 0 14px;font-size:15px}
+#answer{font:normal 28px/1.2 Georgia,serif;display:block;overflow-wrap:anywhere;margin:17px 0 10px}
+#sources{padding-left:21px;color:#dbece5;font-size:14px;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+input,textarea{border:1px solid #b5c9c3;width:100%;border-radius:9px;padding:12px;background:#fcfcf9}
+textarea{resize:vertical;min-height:102px}input{min-width:0;flex:1}.dark input{background:#244947;color:white;border-color:#6e9690}
+form{display:flex;gap:8px;margin-top:15px}.dark button{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+.dark button:hover{background:white}.stat{margin:20px 0 0;padding-top:17px;border-top:1px solid #47716b;gap:21px;font-size:13px;color:#c5ddd6}
+.stat b{color:white;font:600 22px var(--mono);margin-right:5px}
+.line+.actions,.actions+.actions{margin-top:10px}details{border-top:1px solid var(--border);padding-top:14px;margin-top:18px}summary{cursor:pointer;font-weight:600}
+.rule{padding:10px 0;overflow-wrap:anywhere}.rule strong{font-size:15px}.track{background:#e5ece9;border-radius:6px;height:7px;margin:10px 0;overflow:hidden}.track div{height:100%;background:var(--accent)}
+#rules{max-height:226px;overflow:auto}#feedback,#state,#status,.note,.rule span{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#feedback{margin-top:16px}#verify{padding:14px;background:#eff7ed;border-radius:10px;margin-top:12px}
+#world svg{display:block;width:100%;margin:0 auto;max-height:410px}.legend{font-size:13px;color:#c5ddd6}.legend i{display:inline-block;width:10px;height:10px;border-radius:100%;margin:0 3px 0 8px;background:var(--mint)}
+#routeText{font:16px/1.58 var(--mono);margin-top:14px;overflow-wrap:anywhere}#routeText b{font-size:18px}
+footer{padding-top:21px;color:var(--muted);font-size:13px}label{display:block;font-size:14px;font-weight:600;margin:15px 0 7px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}.dark hr{border-color:#426661}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.card{padding:18px}header{padding:14px 0}.intro{font-size:15px}h1{margin-top:20px}nav{margin:13px 0}nav button{font-size:15px;padding:10px 13px}.brand{font-size:19px}.stat{gap:14px}.stat b{font-size:19px}.actions{gap:7px}button{padding:10px 12px}input{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#11695d"/><path d="M9 23L16 8L23 23M9 23L23 23" stroke="#baf6d1" fill="none" stroke-width="1.5"/><g fill="#baf6d1"><circle cx="9" cy="23" r="3"/><circle cx="23" cy="23" r="3"/><circle cx="16" cy="8" r="3"/></g></svg>NeuroGenesis</div><small>Lab 04 · Offline</small></header>
+<h1>Learning from experience</h1>
+<p class="intro">Teach a reader to connect facts, or let an agent explore an unfamiliar world. Both start without a solution. You can inspect each step.</p>
+<nav aria-label="Experiment"><button id="readingTab" aria-pressed="true">01 &nbsp; Read &amp; reason</button><button id="worldTab" aria-pressed="false">02 &nbsp; Explore</button></nav>
+<section class="grid" id="reading">
+<div class="card dark">
+<div class="line"><small>Live prediction</small><span class="tag" id="mode"></span></div>
+<form id="ask"><input id="question" aria-label="Ask the reader" value="Is Nova taller than Reed?" required maxlength="230"><button>Ask</button></form>
+<output id="answer" aria-live="polite"></output>
+<ol id="sources"></ol>
+<hr>
+<small id="memoryHeading">Starting facts</small>
+<p id="starting"></p>
+<div class="stat"><div><b id="facts">0</b><span id="factLabel">facts</span></div><div><b id="candidates">0</b><span id="patternLabel">patterns</span></div><div><b id="active">0</b>active</div></div>
+</div>
+<div class="card">
+<span class="kicker">Teach the reader</span>
+<h2>Can it connect the two facts?</h2>
+<p>Read six short cases about other people. Each gives the reader two comparisons and their outcome. The prediction updates as it learns.</p>
+<div class="actions"><button id="six" class="primary">Read 6 cases</button><button id="one">Read 1</button><button id="counter">Add exception</button></div>
+<div id="feedback" role="status"></div>
+<div id="rules"></div>
+<div id="verify" hidden><strong>The reader asks</strong><p id="verifyText"></p><div class="actions"><button id="yes">Yes</button><button id="no">No</button></div></div>
+<details id="custom"><summary>Teach your own facts</summary>
+<p>Use simple statements. Try “Eli owns Kit. Kit contains Jade. Eli holds Jade.” Repeat the pattern with different names.</p>
+<textarea id="lesson" aria-label="Your lesson" maxlength="100000" placeholder="One fact per sentence"></textarea>
+<div class="actions"><button id="read" class="primary">Read text</button><button id="empty">Start empty</button></div></details>
+<details><summary>Inspect memory</summary><p class="note">One vote per starting subject. Activation requires six votes and at least 80% after smoothing. Adding one vote to each side prevents certainty from a few examples.</p>
+<div class="actions"><button id="save">Export</button><button id="load">Import</button><input type="file" id="file" accept=".json" hidden><button id="reset">Reset demo</button></div>
+<ol id="memory" style="max-height:210px;overflow:auto;overflow-wrap:anywhere"></ol></details>
+</div>
+</section>
+<section class="grid" id="navigation" hidden>
+<div class="card dark">
+<div class="line"><small>Learned map</small><span id="worldID" class="tag"></span></div>
+<div id="world"></div>
+<div class="legend"><i></i>Current room <i style="background:#ffd484"></i>Goal <i style="background:#6b938c"></i>Visited</div>
+<div class="stat"><div><b id="steps">0</b>steps</div><div><b id="coverage">0</b>of 72 moves known</div></div>
+</div>
+<div class="card">
+<span class="kicker">Explore and plan</span><h2>Where does each door lead?</h2>
+<p>There are 24 rooms and three doors in each. The agent can see where a door leads only after passing through it. Try the two strategies on the same map.</p>
+<label for="strategy">Exploration strategy</label>
+<select id="strategy"><option value="directed">Seek untried doors</option><option value="random">Pick at random</option></select>
+<p class="note">Changing strategy restarts exploration.</p>
+<div class="actions"><button id="step" class="primary">Step</button><button id="many">+24 steps</button><button id="fast">+144 steps</button></div>
+<hr>
+<label for="goal">Plan a route to room</label>
+<div class="actions"><select id="goal"></select><button id="travel" class="primary">Follow route</button></div>
+<div id="routeText" aria-live="polite"></div>
+<p id="state" role="status"></p>
+<div class="actions"><button id="again">Restart</button><button id="new">New map</button><button id="change">Move doors</button></div>
+<p class="note">Move doors keeps the old memory. The agent will update a wrong prediction when it tries that door.</p>
+</div>
+</section>
+<footer>Research prototype · Fixed English grammar and rule search · Fixed route planner · Memory stays in this tab until reset or closed. Export reader memory to keep it.</footer>
+</main>
+<script>const EnglishWeights={"format":1,"decoder":{"features":["at:0","at:1","at:2","at:3","at:4","at:5","at:6","form:action","form:age","form:be","form:behind","form:born","form:can","form:from","form:home","form:named","form:near","form:next to","form:on","form:place","form:under","last:BOS","last:O","last:S","last:V","last:Vs","last:am","last:are","last:behind","last:born","last:called","last:can","last:cannot","last:do","last:does","last:from","last:in","last:is","last:live","last:lives","last:near","last:next","last:not","last:old","last:on","last:to","last:under","last:was","last:were","last:years","person:many","person:one","person:self","pol:no","pol:yes"],"labels":["EOS","O","S","V","Vs","am","are","behind","born","called","can","cannot","do","does","from","in","is","live","lives","near","next","not","old","on","to","under","was","were","years"],"width":96,"lessons":465,"updates":40,"weights":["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"],"parameters":8189},"path":{"features":["end:action","end:can","end:home","end:place","end:specific","end:trait","end:type","start:action","start:can","start:home","start:place","start:specific","start:trait","start:type","via:action","via:can","via:home","via:place","via:specific","via:trait","via:type"],"labels":["reject","inherit","locate"],"width":48,"lessons":392,"updates":80,"weights":["+e9sPs/JXD5kKUI/J/aXvhiXJT+Xf4E+kYeaPjZ3Bz/SJxA/WOgQvmYpm72pWeU+6T73PpurHr6uvi8/F5P9PkllFz89e8g+SgMjP3qlOz8UJW2+mMu4PYmYRz0CsMs+HzkAv/eWKT9f2MQ9mzDkPXqADj8Bg+s+9iD5PSUH+D1hpt4+pYUaP68rgb7HZAw/+YsVP9dSIj9wv+U97S8EP+lFBT89+8K9AEx5PpIYhD7yrJw+COJsPgagDj8aAIc+TJqCPm17Az8ODAw/7HsxPkH1or6mXsw+K6bJPp4eP74xLTQ/dLwbP+IvAj+0wh0+SLEyP3eEMD/cTee9CV4ePnoJAD4sjyE/1IT4PhfuKD+LC9E9hun0PTjbuj62gnU+67yLPjpFFD2DRwE/5TqyPq5NTb7gv9E+kjALP703qj4HByQ/Q5PPPnrMFj81bl49Izw/PaNPFT4UGPw+w84IPcK5zj7I3Va9E6KQvS23vT7yEcY+q3KNvrAIRb7LEck+//QAP+0QcjxCAyg/lnUmP0Um2T4l8xI+j3YPP1eCET/8+J6+W0QePvITlD0NTgw/TjjyPRRHDj8fUZe7+1OCPooFeT5befs+qKPcPbTnyT0QQ6M+Z96aPssAeL4szhg/qEvdPmt+/D7JVaG+NZEiP2nxyT7yiXQ+53IdPr72ej4pql4+HnfvvAudHT+ToT4+eTdcPlFODT8Wzx8/fWlEvLhr3T0w1MY+p2IUP+m9b76bzJ8+Fv4RP1rNNT9iYa29oIjqPvjLKT+Dcf+9TVmXPkwNhD6XjOo+RLQOvt72pD6aCGY+XMNCPtV7Cj8Tjt4+wzuFPtBIhj6+QLc++hSgPkrp274Uwg0/dbcPP37lDT8v6tS+W90RP12C+T6GB5I+maatvYfVBb/F74K+ptccvr9kDr5fZHC+U9HLvq+/CL5BCgm88CCEvhhHI75uWZy92/+gvOZEi74vlIG+8R4qvu+9IL6JFZC+OX1avVsQWr1Wm/q+SU0jPi6pCj6ReM4+64VIP2biXz4iiYA+N65pPuztVT5JBaw+bgLwPjR7Ej+wxUo+Im+9PqXTwL7pxZ4+z+32Pm4p1j60Mf8+BrzuPvVREj+Lxpg8NVljvrw2pb0Q/I+9p14gvvqMtr5Uv7C+Q6ZSvmJ/sr7nq4I8q/SgvXXVQ7wv28C+YBKjvj988D5Lc8O+JYgavtBOwr5UU2a+3GkUvhj2xr5IeiC9iz8SP1lb5T7VY9k8y/bivq+ZIL5uKgs/uXcBP3GHRL4nGDY+JtbWvf6cm76ueZi9jG3nPO32CD+k/wS+3pMJv2WKVj2+zp09RXHJPUdlnL7B/78+UVYvPpJ9JT77pd4+MQ7nvt8GhD4GN5Y+oy2lPgWUyz5unoo+YhvxPLMKrD1n2tk+3d6APpeVor6LLPk+Sm/2PkVqpT7mZeY9LMOuPvO0kD7ZEIi+FO6wPneA0j5KLAI/ZEbDu+UAFD8gH++9ltd1vcupvz5iEYg+78aNvLTCvTyQsco+O4rlPnqvqT0yh+c+62YaP3cRAj/BVQi+I7zzPqp9Ej8B2Yu9Kaosv8IwQr/MhuK+VSEQP3A2LL9VCyW/cF8wvxAgLb/oUjO/FT+7Pr5B5j5d3Ee/aLwEvy+wkL+W2Eu/gcRYv6l/Vb8XwzE+a4hUvxZ7EL9KmKS/GONoPGop+zxSci8/sI8DPlo6Jj8yqKS9FxUFPY5tAD80xiU/KyJgvigR4r1b9wA/XqwJP7tsVL3/kzo/B081P2XlCT+xgUQ8TEUtPwaVRz8Bprs+d3e6PmHCsD5cvYo+QSA4vbVweD7Vma4+ssq0PmTEuT7z/pY+eiynPugnOz0DsP0+Y+8SP4zk7r7iMQA/QW4XP5tpKT8QiIA+L40HP+AotT46A9S9ZM9zPl3Cs71SYcY+t1+Pvnr05D6gIsk+pjmgPv8pDT8FeYc+azTlPbkl7z3Wztc++syJPr4z7T1UXAU/VOa+PobMpz5ecRm+0hUcP2I2/T48rZK+G/PpPpxcIT8onV2+y35Dv+IKKb+Rsf4+vfMGPyoG0Ds6AsQ9cVdTvnoPJ79H3Vu+YZSPvl37Hz9siRi/7MQjv4iRJb8zXkm/M4YBvlxHiL76FAc+NXi7PqVItz7d0C0/GtcbvxbbAD9Dk7g+pRrCPss3Aj+XntA+jcDNPlJYtT6Jysg+wk/iPt38yb7qP+4+Oe/YPgGj7D53kIo+lLsnP4OB8T7oZgA+BibaPR+fIT2C6sk+mkILvtRJIz9tPQE+jihPPYneoT7DJBM/wZyXvMp0Ur7ppSo/j6CUPtR2OT7PI+A+n4rGPqKbNz+sof0+mf89P8mf3T4bn4m+Q/94PWHJdj3jkgM/+GT+Pflzoj41LOs9ONWiPXA6Ej+6KpU+kAnWvToTAz1IbCE/lxDePqAWkTxKNx8/XboCPwCD8T75Y7K+MFv9PnN9wD6zgmy+feDAvfeWDb4KKmi+bCkLvi9yg77K9qK+p1eUvTiqDr5Itwq+wXOevsYT0r7z/hm+jJS3vr+j7T3u/Re9Tuqxvh6L3b3jeeS9o00YvpxVrb6rFVC+FceFvpIklr7+bNC+iqsAvlxzur4kK5e9jfiGvq6cvL63mCi+1C1Gvtup2ru3/Ie+FQFbvlKQpj0kqqG+xAmqvpESiLxISay+ll5svsg/kb6dhZG+vY0YPliBcj01b2Q/QLhovjvfbz8o6PA9dKIdPsavHz9Ijh8/D6IJv8BDub7kdxA/AzkrPyXKbb0GoEY/u8g6P37yeD9Ynhc/u2hJP/vTcj/PpI2+cd3WvSAoOL0IdFC9zQ57PpzPIL6r6xq+lOC3vo1Zpr7MdGO+HztPvlgbN7qtmBO+jG3Pvu5EALo+tn6+UcKVvtyvd77JSn29YnVnvXhtAL6mDva87IMPvg6VFz2LgJg8SGGBvgAep71I5Zu+sMUEvtOu5L3m2b69tgfqvtMOZL7o+Aq8PobZvQgHKr47wCK+eZF0vdWozr3XOk++AJccPnil9r0o8IU8TUzmPlQ3yD65e+0+d7mqvs1ZBT99HM8+byvLPiWL+j7oVrk+MSVaPiIqJT4+wfI+l1GfPnrQeL5BoiM/3mwlPxQs0T4uBd0+bVPyPgUS1z6UmAC+Haa3vk7ksL2cfrK+gOQmvqFAXr4NH/O8tA6SvR5Erb7osmq+k6z5u+d8ar7SYwc9zSyIvig9M75lgfw8Apc2vS40V7wsM4W6DPgGPXeZjL6K54S+hCzePm9e9z5aWzS/Auhov6j1QL9bbxk/hDcAP82kNr2Igps9FgQ3vwW4T79gP8i+G/0yPapa3D7JRRW/scQVv7nDLb+v3Uy/8nqmvkSRDL8rodU+/u3VPiXw4z6kUvm9vF3JvuILtb5MVO0+rfvnPp+2Mj0pxPa9nYchvwG3ir7ZFGA8+EWgPSeONj+2Ua29vqpLvCXNx72OdXm+XJyTvrBc173rcwc+vCyFPqJdRb5vFLw+rFwZvSngcz7YrjQ97ZEePk5Ztz7d9/s+UyTavJleKz0XAQA/L+eUPpAi0L3RmuU+FBB7PuLUwD5pOLm+fKnmPh5ogj5MApS+xSoCv/cDA79eozY/uakdP3UBED8zIOS+bKWwvlhJmD5yIXK+3LvFPu0s/D5SK4c+Ixz+vQVBnz6dXUC+v+tyPZ9jp76p8zg/Lx4iu9popz7oFOa+JpG4Ppm2iT7xd8A+RpYpvhQV9D6iR6A+TXXcPsYNyD5kIfo+YWFlPqe1XT7Tgws/h98IP5snRL/7RBI/tqXuPmYIHT/J0RK+YEziPgD03j7/KK4+uqcHP2fBIT8b+iu/mBOXv7KDB7+TDxE/vFcgP71PnT0ycOe+sx1Cv5HSQb/h3SW+tyPNvoUhEz9rSc6+fZ3MvuJ7EL/bnJG/JOLfvku0pL6r/Zw+iWP/Pq4GyD7n2zm/0MikvxtoV78vuwc/VqHgPiFFC7/fT5i+7J7YvpwyH79YTIa+STUWvjh3Hz8rD66+nQDlvor9O7/zDny/CT3uvr94Qb/I18o+/0A7vxLlVL88tUG+sc/KPugh9754tBq/uW7Xvs/DH7/ibBm/swoKP3sn7T4VTi2/jV8hvu7sab+DIWG+FQUvv4W9977jMVw+3MQTvyVgIb/wqIu/lAsOv1NE+L6x1pO+TzcJPztcXT4dj+e+mkiavtwxcL5/aeW8dAQmPzsDFj9R/B89T9wivk1UR78pAIi+SIF1PPRU6Tw7lpc9COJvvtZ2Sj56SKq/Dp+YvaVh0L6AwvM8fIHlvV36lL02E9O8NHDRvrgEjL5kHbG++7CwvoKCCb5DE3y9VPATvp6TLL7HPQG7r6MmPRekKj1f1Me9PoFYPRrfHr5Eqo6+G/ChPY3tdD4/kMY+3AO0vrOwvz6cU0c+tWJ4Pttb1D5OJZc+2H+RvU4e6DwkFsU+DOu+Psca674Bs80+e1gVP+Nb5j6RDSo+PasSP/uyxz7znAo9qOW+PS2bTz5/6S8/4lpzPmJBPT95tm4+59+yPdNAAD/bfwA/hqRSvXU6WL0lLvc+T/QhP0qJCL/pkyE/PHkJP6g1DD8Nz6G+GfANPyxyFD8nzxc/JO01vpx5gD6h57Q+Vm6FOzG8Az8b/dO9xdWkvdNvED/26gA/jE1jvjczWL5wGCA/fhcYP1mEVT6YEQo/SEsGP9s1ED+2B6o9HTWIPmDGpT4on3S+C9OvvdDIpzxbIBI/PpT1vSXY2T6mYBC9UZdVPkaj9T5qpuk+KW1VPnUvlj6B2pM+KAYJPxr51779CIA+uLeJPoGVbD5eGIm+Yr1lPiN/0D4+Gy0+iOx1vs7gO77DJUE/Wy8GP704JT/kpyC87SV6vqhLDz8WyhA/4vK+vkptuL5hbQ8/4LgkP1oBYj61AiU/0nxCP30hJz/rN9W9R/kvPxQSGz+dqLs+VP1GvnaXhb1JKNE+PvauPqYA2z4VWmC+xNLZvQRCpT4+TX4+U9pYv7ihYb+U3qM+jNMcPlLvBD+68R8/f/0lP1gW5j5ttDU/XM0vP8ROHj+L8W++PA0+v5zY3b6xYMu97kYdP4tn6ryNmRK/X1fdvm8dnr5h9Xe97R3RPitg8j6hohO/ky8ev6mOor9wlQm/fjoTvxn4a75SNtA+gp6CvRA8Ab8vbKO/3f1jPiWfYT7I0yA/n8nwvpN93z4BaWw+fZWCPpGsqD665gY/KH1QPs7YYD77osc+r4JNPpjtsb4ZE74+elXtPnzc7T5n0+I9lRkIP6N6MT9mjcW9nLYMPr6++T1gghE/0iPOvibVBD8JEUs+9u7GPbJ5BT8KHwM/hiD4OxuXf72H3K4+u8DDPpyYrL525M0+uXXjPhgAwT4sQnQ+SDIQPzuPBD83MIe7","HsYkPq6Dqz6lqA0+ZPNsPgeuiD5yCGE8FGSePRQ2yD39dq6+ei6APh2yTb4HbBI/CAWkPnasPD5Y/ng+c4FvPiTLQT6rPHs+bFAFPRaCXT1W9Gi8Lhv9PFoOi7xl8L6+fDUtPYwkUr4Ia7O+trtNvHmrn77AgWU+9UP3Pb1Dbz6DEJU+dXoWPj7vmj3AmNY9QtpzPklSgj2JspG+a/itPvpvPj1W4K0+HVsoPiAP6D2Dgsu9VCcMPujriz7P2KE+","JwcVPwCQ4j6qWLI+gQ9ePr9tzz5HHeM+8HJ8PtxbET/Z4wM7I1NPO/rsNz22Aje+V32wPnsfqj6E6Bm/tbEKP09xuT63em4+ofoXv9L9HT8awg0/6RC2PogZrj270Ek95FQkP0la6jwfFE8+yXrfPumXIj6vRdi+Fu14vs8gOD706qC9tsIsP4RaPb+QUi2/4eoav58m0L6YPpY9+IiCPofvSj99+aQ+W/KZPrZiYT/vGWo/YXARv764Dj9NMbE+nhzevubgrr6l4wW/0bQwv59wN74Xyp6+dx7TvlDiab4x1DK+Xmhpv8wkjrzpjP0+QQQqvqiKCT6Xxwu/5lOEvgmfAb95Jzs+aD0jP41iF7+dCyi/+SgFvxI7Fr3GDqy8/egVvxDotD1CYQI+z/Akv+hzeb2jTS0/KhArPznZML298o+/Ff8nv8S0NT+FfDM/vSdPv2JFO79VKBS+yyOlvkSkNb8UgUM9OQ7ZviBow74oDXq/lFBOv7uw676Z4ru+oa7kvn3L6L4d4de79sxZPs0r9r5K/Qq/BSSvvjFoGL9Fkwy+Q3ytPtpS372WIU+/+EIZvzPnD7/damU/1HsAv70vWT7RSuO+pgVivycZPL9ex6y+Jl8YvjaHG77VhW29mixgv6bqAb0PQ5i7d9QuvQJ7Krzgn0u/bmEJv87yJb6Tse8+jydovuT+U78uulu/SwUXP+4gHD9cWX+9Pa/yvtiwMb8Yqwq/ak0CvRz/HL9GRY+/Nj8gP6asHb8+4MK+","fq40PpuTeL2Q54K+"],"parameters":1203}}
+;
+const EnglishCourse={"patterns":[["say","on","S is on O",1],["say","on","S is not on O",0],["check","on","is S on O",1],["reverse","on","who is on O",1],["reverse","on","what is on O",1],["say","under","S is under O",1],["say","under","S is not under O",0],["check","under","is S under O",1],["reverse","under","who is under O",1],["reverse","under","what is under O",1],["say","behind","S is behind O",1],["say","behind","S is not behind O",0],["check","behind","is S behind O",1],["reverse","behind","who is behind O",1],["reverse","behind","what is behind O",1],["say","near","S is near O",1],["say","near","S is not near O",0],["check","near","is S near O",1],["reverse","near","who is near O",1],["reverse","near","what is near O",1],["say","next to","S is next to O",1],["say","next to","S is not next to O",0],["check","next to","is S next to O",1],["reverse","next to","who is next to O",1],["reverse","next to","what is next to O",1],["say","from","S is from O",1],["say","from","S is not from O",0],["check","from","is S from O",1],["reverse","from","who is from O",1],["reverse","from","what is from O",1],["ask","from","where is S from",1],["say","place","S is in O",1],["say","place","S is at O",1],["say","place","S is located in O",1],["say","place","S is inside O",1],["say","place","S is not in O",0],["say","place","S is not at O",0],["say","named","S is called O",1],["say","named","S is named O",1],["say","age","S is O years old",1],["say","age","S is O year old",1],["say","be","S is O",1],["say","be","S is not O",0],["check","place","is S in O",1],["check","place","is S at O",1],["check","place","is S located in O",1],["check","be","is S O",1],["ask","where","where is S",1],["ask","where","where is S located",1],["ask","color","what color is S",1],["ask","color","what colour is S",1],["ask","color","what is the color of S",1],["ask","color","what is the colour of S",1],["ask","age","how old is S",1],["ask","named","what is S called",1],["ask","type","what kind of animal is S",1],["ask","type","what type of animal is S",1],["ask","type","what kind of thing is S",1],["ask","about","what is S",1],["ask","about","who is S",1],["reverse","place","who is in O",1],["reverse","place","what is in O",1],["reverse","be","who is O",1],["say","on","S are on O",1],["say","on","S are not on O",0],["check","on","are S on O",1],["reverse","on","who are on O",1],["reverse","on","what are on O",1],["say","under","S are under O",1],["say","under","S are not under O",0],["check","under","are S under O",1],["reverse","under","who are under O",1],["reverse","under","what are under O",1],["say","behind","S are behind O",1],["say","behind","S are not behind O",0],["check","behind","are S behind O",1],["reverse","behind","who are behind O",1],["reverse","behind","what are behind O",1],["say","near","S are near O",1],["say","near","S are not near O",0],["check","near","are S near O",1],["reverse","near","who are near O",1],["reverse","near","what are near O",1],["say","next to","S are next to O",1],["say","next to","S are not next to O",0],["check","next to","are S next to O",1],["reverse","next to","who are next to O",1],["reverse","next to","what are next to O",1],["say","from","S are from O",1],["say","from","S are not from O",0],["check","from","are S from O",1],["reverse","from","who are from O",1],["reverse","from","what are from O",1],["ask","from","where are S from",1],["say","place","S are in O",1],["say","place","S are at O",1],["say","place","S are located in O",1],["say","place","S are inside O",1],["say","place","S are not in O",0],["say","place","S are not at O",0],["say","named","S are called O",1],["say","named","S are named O",1],["say","age","S are O years old",1],["say","age","S are O year old",1],["say","be","S are O",1],["say","be","S are not O",0],["check","place","are S in O",1],["check","place","are S at O",1],["check","place","are S located in O",1],["check","be","are S O",1],["ask","where","where are S",1],["ask","where","where are S located",1],["ask","color","what color are S",1],["ask","color","what colour are S",1],["ask","color","what are the color of S",1],["ask","color","what are the colour of S",1],["ask","age","how old are S",1],["ask","named","what are S called",1],["ask","type","what kind of animal are S",1],["ask","type","what type of animal are S",1],["ask","type","what kind of thing are S",1],["ask","about","what are S",1],["ask","about","who are S",1],["reverse","place","who are in O",1],["reverse","place","what are in O",1],["reverse","be","who are O",1],["say","on","S am on O",1],["say","on","S am not on O",0],["check","on","am S on O",1],["reverse","on","who am on O",1],["reverse","on","what am on O",1],["say","under","S am under O",1],["say","under","S am not under O",0],["check","under","am S under O",1],["reverse","under","who am under O",1],["reverse","under","what am under O",1],["say","behind","S am behind O",1],["say","behind","S am not behind O",0],["check","behind","am S behind O",1],["reverse","behind","who am behind O",1],["reverse","behind","what am behind O",1],["say","near","S am near O",1],["say","near","S am not near O",0],["check","near","am S near O",1],["reverse","near","who am near O",1],["reverse","near","what am near O",1],["say","next to","S am next to O",1],["say","next to","S am not next to O",0],["check","next to","am S next to O",1],["reverse","next to","who am next to O",1],["reverse","next to","what am next to O",1],["say","from","S am from O",1],["say","from","S am not from O",0],["check","from","am S from O",1],["reverse","from","who am from O",1],["reverse","from","what am from O",1],["ask","from","where am S from",1],["say","place","S am in O",1],["say","place","S am at O",1],["say","place","S am located in O",1],["say","place","S am inside O",1],["say","place","S am not in O",0],["say","place","S am not at O",0],["say","named","S am called O",1],["say","named","S am named O",1],["say","age","S am O years old",1],["say","age","S am O year old",1],["say","be","S am O",1],["say","be","S am not O",0],["check","place","am S in O",1],["check","place","am S at O",1],["check","place","am S located in O",1],["check","be","am S O",1],["ask","where","where am S",1],["ask","where","where am S located",1],["ask","color","what color am S",1],["ask","color","what colour am S",1],["ask","color","what am the color of S",1],["ask","color","what am the colour of S",1],["ask","age","how old am S",1],["ask","named","what am S called",1],["ask","type","what kind of animal am S",1],["ask","type","what type of animal am S",1],["ask","type","what kind of thing am S",1],["ask","about","what am S",1],["ask","about","who am S",1],["reverse","place","who am in O",1],["reverse","place","what am in O",1],["reverse","be","who am O",1],["ask","all","tell me about S",1],["ask","all","what do you know about S",1],["ask","all","describe S",1],["ask","all","what have you learned about S",1],["ask","all","what have you learnt about S",1],["say","born","S was born in O",1],["say","born","S were born in O",1],["ask","born","where was S born",1],["ask","born","where were S born",1],["check","born","was S born in O",1],["check","born","were S born in O",1],["reverse","home","who lives in O",1],["reverse","home","what lives in O",1],["reverse","home","who resides in O",1],["say","home","S lives in O",1],["say","home","S live in O",1],["say","home","S resides in O",1],["say","home","S reside in O",1],["say","home","S does not live in O",0],["say","home","S do not live in O",0],["say","can","S can O",1],["say","can","S is able to O",1],["say","can","S are able to O",1],["say","can","S cannot O",0],["say","can","S can not O",0],["check","can","can S O",1],["ask","can","what can S do",1],["ask","can","what can S",1],["reverse","can","who can O",1],["reverse","can","what can O",1],["ask","number","how many O does S have",1],["ask","home","where does S live",1],["ask","home","where does S reside",1],["check","home","does S live in O",1],["check","home","does S reside in O",1],["check","verb","does S V O",1],["ask","verb","what does S V",1],["ask","verb","who does S V",1],["ask","verb","what food does S V",1],["say","verb","S does not V O",0],["ask","can","what does S do",1],["ask","number","how many O do S have",1],["ask","home","where do S live",1],["ask","home","where do S reside",1],["check","home","do S live in O",1],["check","home","do S reside in O",1],["check","verb","do S V O",1],["ask","verb","what do S V",1],["ask","verb","who do S V",1],["ask","verb","what food do S V",1],["say","verb","S do not V O",0],["ask","can","what do S do",1],["say","verb","S V O",1],["reverse","verb","who V O",1],["reverse","verb","what V O",1],["say","type","S means O",1],["say","type","S mean O",1],["say","type","S is a kind of O",1],["say","type","S is a type of O",1],["say","type","S are a kind of O",1],["say","type","S is not a kind of O",0],["ask","about","what does S mean",1],["ask","about","what do S mean",1],["say","be","S looks O",1],["say","be","S look O",1],["ask","place","where can i find S",1]],"verbs":{"need":"needs","eat":"eats","drink":"drinks","like":"likes","love":"loves","hate":"hates","prefer":"prefers","have":"has","own":"owns","play":"plays","carry":"carries","enjoy":"enjoys","speak":"speaks","read":"reads","write":"writes","know":"knows","want":"wants","see":"sees","buy":"buys","make":"makes","use":"uses","collect":"collects","grow":"grows","find":"finds","learn":"learns","study":"studies","teach":"teaches","help":"helps","build":"builds","drive":"drives","ride":"rides","watch":"watches","wear":"wears","hold":"holds","contain":"contains","visit":"visits","work":"works","bring":"brings","keep":"keeps","chase":"chases","catch":"catches","hunt":"hunts","produce":"produces","require":"requires","breathe":"breathes","give":"gives","get":"gets","take":"takes","avoid":"avoids","remember":"remembers","sell":"sells","paint":"paints","orbit":"orbits","design":"designs","invent":"invents","admire":"admires","choose":"chooses","feed":"feeds","wash":"washes","protect":"protects","repair":"repairs","plant":"plants","draw":"draws","sleep":"sleeps","follow":"follows","understand":"understands","cook":"cooks","pick":"picks","deliver":"delivers","share":"shares","practice":"practices","practise":"practises","recognise":"recognises","recognize":"recognizes","support":"supports","include":"includes","fear":"fears","trust":"trusts","respect":"respects","miss":"misses","meet":"meets","taste":"tastes","smell":"smells","hear":"hears","try":"tries","belong to":"belongs to","work at":"works at","work in":"works in","go to":"goes to","listen to":"listens to","look after":"looks after","come from":"comes from","care for":"cares for","play with":"plays with","travel to":"travels to","look for":"looks for","live near":"lives near","stay in":"stays in"}}
+;
+'use strict';
+// The shared local predictor uses float32 currents and eight soft-reset LIF ticks.
+// Each candidate has its own population. The 225 parameters are tied across them.
+function predict(weights,links,source){
+  const n=links.length, row=links[source];
+  const sum=xs=>xs.reduce((a,b)=>a+b,0);
+  const col=links.map((_,j)=>sum(links.map(line=>line[j])));
+  const global=[sum(row),sum(col),sum(col.map(x=>Math.max(0,x-1)))].map(x=>x/n);
+  const f=Math.fround;
+  const dot=(w,x,b)=>w.reduce((s,a,i)=>f(s+f(a*f(x[i]))),b);
+  const cells=[];
+  const raw=col.map((d,i)=>{
+    const x=[row[i],d,...global];
+    const count=weights['pre.weight'].map((w,j)=>{
+      const u=dot(w,x,weights['pre.bias'][j]);
+      let voltage=0, spikes=0;
+      for(let t=0;t<8;t++){
+        voltage=f(f(f(.8)*voltage)+u);
+        if(voltage>=1){spikes++;voltage=f(voltage-1);}
+      }
+      return spikes;
+    });
+    cells.push(count);
+    const v=dot(weights['post.weight'][0],count.map(c=>c/8),weights['post.bias'][0]);
+    return 1/(1+Math.exp(-v));
+  });
+  const probs=raw.map(x=>x/sum(raw));
+  return {cells,probs,best:probs.indexOf(Math.max(...probs))};
+}
+function ring(delay,enabled){
+  if(!enabled) return 1.14*.965**delay>.36;
+  let v=[0,0,0], last=[1,0,0];
+  for(let i=0;i<delay;i++){
+    v=v.map((z,j)=>last[j]?0:.72*z+1.14*last[(j+2)%3]);
+    last=v.map(z=>Number(z>=1));
+    v=v.map((z,j)=>last[j]?0:z);
+  }
+  return last.includes(1);
+}
+class Bank{
+  constructor(a,limit,seed=511){
+    this.a=a;this.limit=limit;this.slots=Math.min(limit,2);this.rows=[];
+    this.seed=seed;this.evicted=0;this.steps=0;this.wins=0;
+  }
+  random(){
+    this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;
+    return this.seed/4294967296;
+  }
+  find(ctx,obj,pulse){
+    return this.rows.find(r=>.58*Number(pulse&&ctx===r.ctx)+.58*Number(obj===r.obj)>=1);
+  }
+  train(ctx,obj,reward,pulse){
+    if(!pulse) return null;
+    this.steps++;
+    let r=this.find(ctx,obj,true);
+    if(!r){
+      if(this.rows.length===this.slots) this.slots=Math.min(this.limit,this.slots*2);
+      let order=Array.from({length:this.a},()=>this.random());
+      if(this.rows.length===this.limit){
+        const i=this.rows.indexOf(this.rows.reduce((a,b)=>a.age<b.age?a:b));
+        order=this.rows[i].order;this.rows.splice(i,1);this.evicted++;
+      }
+      r={ctx,obj,order,w:Array(this.a).fill(0)};this.rows.push(r);
+    }
+    r.age=this.steps;
+    let a=r.w.findIndex(x=>x>=1);
+    if(a<0){
+      const scores=r.order.map((p,j)=>p-(r.w[j]<0?100:0));
+      a=scores.indexOf(Math.max(...scores));
+    }
+    const ok=reward(a);
+    if(!ok&&r.w[a]>=1) r.w=r.w.map(x=>Math.max(0,x));
+    r.w[a]=Math.min(1.12,Math.max(-.65,r.w[a]+(ok?1:-1)*2.1*.93**3));
+    this.wins+=Number(ok);
+    return {action:a,ok};
+  }
+  read(c,o,pulse){
+    const row=this.find(c,o,pulse);
+    return row?row.w.findIndex(v=>v>=1):-1;
+  }
+  replay(pulse){
+    const links=Array.from({length:this.a},()=>Array(this.a).fill(0));
+    for(let i=0;i<this.a;i++){
+      const left=this.read(0,i,pulse),right=this.read(1,i,pulse);
+      if(left>=0&&right>=0)links[left][right]++;
+    }
+    return links;
+  }
+}
+if(typeof module!=='undefined')module.exports={predict,ring,Bank};
+
+'use strict';
+// Web and Node use the same code. Browser assets are inlined by build.py.
+const NGEnglish=(()=>{
+const isNode=typeof module!=='undefined' && module.exports;
+const {Bank:BindingBank,ring:hold}=isNode?require('../adaptive/circuit.js'):{Bank,ring};
+const weights=isNode?require('./weights.json'):EnglishWeights;
+const course=isNode?require('./course.json'):EnglishCourse;
+
+function floats(encoded){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  return new Float32Array(bytes.buffer);
+}
+class Population{
+  constructor(model){
+    this.m=model;
+    this.f=new Map(model.features.map((name,i)=>[name,i]));
+    this.w=model.weights.map(floats);
+  }
+  run(features){
+    const {width,labels}=this.m,[pre,bias,post,offset]=this.w;
+    const ids=[...new Set(features.map(x=>this.f.get(x)).filter(x=>x!=null))];
+    const scores=offset.slice();
+    const f=Math.fround;
+    let spikes=0;
+    for(let i=0;i<width;i++){
+      let u=bias[i],v=0,count=0;
+      for(const j of ids)u=f(u+pre[i*this.f.size+j]);
+      for(let t=0;t<8;t++){
+        v=f(f(.8*v)+u);
+        if(v>=1){count++;v=f(v-1);}
+      }
+      spikes+=count;
+      if(count)for(let k=0;k<scores.length;k++)scores[k]+=post[k*width+i]*count/8;
+    }
+    const best=Math.max(...scores);
+    return {token:labels[scores.indexOf(best)],spikes,
+            confidence:1/Array.from(scores,x=>Math.exp(x-best)).reduce((a,b)=>a+b,0)};
+  }
+}
+const narrator=new Population(weights.decoder), reasoner=new Population(weights.path);
+function route(path){
+  const x=['start:'+path[0],'end:'+path.at(-1),...path.slice(1,-1).map(k=>'via:'+k)];
+  return reasoner.run(x);
+}
+function decode(form,person,positive,S,O,base,fin){
+  const slots={S,O,V:base,Vs:fin};
+  const words=[];
+  let prev='BOS',spikes=0;
+  for(let i=0;i<9;i++){
+    const r=narrator.run(['form:'+form,'person:'+person,'pol:'+(positive?'yes':'no'),'last:'+prev,'at:'+i]);
+    spikes+=r.spikes;
+    if(r.token==='EOS')return {words,spikes};
+    words.push(Object.hasOwn(slots,r.token)?slots[r.token]:r.token);
+    prev=r.token;
+  }
+  throw Error('Decoder exceeded nine steps');
+}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const small=s=>s.toLowerCase();
+const colours=new Set('red green blue yellow black white pink purple orange brown grey gray gold silver cyan violet beige turquoise indigo'.split(' '));
+const fixed=new Set('glass grass news bus class species fish sheep clothes physics gas scissors maths tennis chess citrus water food fruit music milk rice bread oxygen cheese gold honey sugar tea coffee ice money weather rain air English'.toLowerCase().split(' '));
+const irregular={people:'person',men:'man',women:'woman',children:'child',mice:'mouse',geese:'goose',teeth:'tooth',feet:'foot',leaves:'leaf',wolves:'wolf',knives:'knife'};
+function singular(v){
+  if(Object.hasOwn(irregular,v))return irregular[v];
+  if(fixed.has(v)||/(us|ss|is|ous|ness|ics)$/.test(v)||v.length<4)return v;
+  if(/[^aeiou]ies$/.test(v))return v.slice(0,-3)+'y';
+  if(/(ches|shes|xes|sses|zzes)$/.test(v))return v.slice(0,-2);
+  return v.replace(/s$/,'');
+}
+function plural(v){
+  const entry=Object.entries(irregular).find(([_,s])=>s===v);
+  if(entry)return entry[0];
+  if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';
+  return v+(/(ch|sh|x|s|z)$/.test(v)?'es':'s');
+}
+function norm(s){
+  return s.trim().replace(/[“”"]/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ')
+    .replace(/\b(what|where|who|how)'s\b/gi,'$1 is').replace(/\bI'm\b/gi,'I am')
+    .replace(/\b(he|she|it|that)'s\b/gi,'$1 is').replace(/\b(they|we|you)'re\b/gi,'$1 are')
+    .replace(/\bcan't\b/gi,'cannot').replace(/\b(is|are|do|does|did|was|were)n't\b/gi,'$1 not')
+    .replace(/^(?:please |can you tell me |could you tell me )/i,'').replace(/[.!?;]+$/,'').trim();
+}
+function key(s){
+  const raw=small(s).replace(/^(?:all |each |every |a |an |the )/,'');
+  if(raw==='i'||raw==='me')return '@reader';
+  if(raw==='you')return '@lab';
+  const w=raw.split(' ');
+  // Preserve most names ending in s. Plural classes still share a lexical key.
+  if(!/^(?:james|chris|charles|louis|wales|paris|leeds|brussels|athens|texas|mars|thomas|lucas|alice|tess)$/.test(raw))
+    w[w.length-1]=singular(w.at(-1));
+  return w.join(' ');
+}
+const personWords=/^(he|she|it|they|this|that)$/i;
+const isPlural=s=>/^(they|we)$/i.test(s)||(!/^(the |a |an |every |my |your )/i.test(s)&&singular(s.toLowerCase().split(' ').at(-1))!==s.toLowerCase().split(' ').at(-1)&&key(s)!==s.toLowerCase());
+const viewpoint=s=>/^(i|me)$/i.test(s)?'you':/^you$/i.test(s)?'I':s.replace(/^my /i,'your ');
+const localPlaces=['place','home','on','under','behind','near','next to'];
+const ages=/^(?:[0-9]{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)$/i;
+const regular=v=>/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(ch|sh|ss|x|o|z)$/.test(v)?'es':'s');
+const initial=s=>s.replace(/^(The|A|An|My|Your|All|Every) /,m=>small(m));
+const infinitives=new Map();
+for(const [v,fin] of Object.entries(course.verbs)){
+  infinitives.set(v,v);infinitives.set(fin,v);
+}
+const verbs=[...infinitives.keys()].sort((a,b)=>b.length-a.length).join('|');
+const parser=course.patterns.map(([act,rel,p,yes])=>{
+  const bits=p.split(' '),slots=bits.filter(t=>/^[SOV]$/.test(t));
+  const expr=bits.map(t=>t==='V'?'('+verbs+')':t==='S'||t==='O'?'(.+?)':t).join(' ');
+  return {act,rel,p,yes:!!yes,slots,regex:new RegExp('^'+expr+'$','i'),
+          rank:bits.filter(t=>!slots.includes(t)).length*5+(slots.includes('V')?3:0)};
+}).sort((a,b)=>b.rank-a.rank);
+const badSlot=/\b(?:and|but|or|if|unless|sometimes|usually|some|no|never|not|does|did|don't|is|are|was|were|am|can|could|cannot|maybe|think|believe|might|should|probably|will|would|must|may|seems|said|only|neither|either|often|always|without|which|who|how|why|when|where|what|that|because|then|also)\b/i;
+function good(s){
+  return !s||(/^[\p{L}\p{N}][\p{L}\p{N} '’\-]*$/u.test(s)&&s.split(' ').length<=7&&
+       !badSlot.test(s)&&! /^(a|an|the|all|to|of|in|at|on|as|from|inside|very|about|for|by|with|under|here|there)$/i.test(s));
+}
+function parse(raw,seen=new Set(),words=null){
+  let line=norm(raw);
+  if(line.length<2||line.length>230)return null;
+  const question=/\?\s*$/.test(raw)||/^(?:who|what|where|which|how|tell me|is |are |can |do |does |describe |did |am )/i.test(line);
+  if(!question)line=line.replace(/^(?:in fact|actually|correction|no|now)[,:]?\s+/i,'');
+  if(/^(?:when|why|could|will|would|should|please|ignore|forget|if|perhaps|maybe|i think|some |few |most )\b/i.test(line))return null;
+  for(const d of parser){
+    if(question===(d.act==='say'))continue;
+    const match=line.match(d.regex);
+    if(!match)continue;
+    const slots=Object.fromEntries(d.slots.map((k,i)=>[k,match[i+1]]));
+    let {S:s='',O:o='',V:v=''}=slots,rel=d.rel,act=d.act;
+    if(d.p.match(/^(is|are|am|was|were) S O$/)){
+      const rest=(s+' '+o).split(' ');
+      let best=-1;
+      for(let i=1;i<rest.length;i++){
+        const a=rest.slice(0,i).join(' '),b=rest.slice(i).join(' ');
+        if(!good(a)||!good(b)||/^(?:the|an?|my|your|every|all)$/i.test(a))continue;
+        const score=10*Number(seen.has(key(a)))+5*Number(/^(?:an?|the) /i.test(b))+3*Number(colours.has(small(b)))+Number(i===1);
+        if(score>best){s=a;o=b;best=score;}
+      }
+    }
+    if(!good(s)||!good(o))continue;
+    if(/^who (?:is|are) (a |an |the )/i.test(line)&&rel==='about'){act='reverse';o=s;s='';rel='be';}
+    if(rel==='verb'){
+      rel='v:'+infinitives.get(small(v));
+      if(rel==='v:call'&&/\bcalled\b/i.test(line))continue;
+    }
+    if(rel==='be'&&o){
+      if(/^(in|at|inside) /i.test(o)){rel='place';o=o.replace(/^(in|at|inside) /i,'');}
+      else if(/^(?:an?|a type of|a kind of) /i.test(o)||(/\bare\b/i.test(line)&&isPlural(o)&&!colours.has(small(o))))rel='type';
+      else if(/^\d{1,3}$/.test(o)&&/^(i|he|she|you|they)$/i.test(s))rel='age';
+      else if(/^(on|from|under|over|by|near|with|behind|next to) /i.test(o))return null;
+    }
+    if(rel==='be'&&o){
+      const cmp=o.match(/^((?:more |less )?[a-z]+) than (.+)$/i);
+      if(cmp){rel='cmp:'+small(cmp[1]);o=cmp[2];}
+    }
+    if(rel==='age'&&o&&!ages.test(o))return null;
+    if(rel==='type'&&o)o=o.replace(/^(?:an?|the) /i,'');
+    if(s&&/^(?:in|on|at|to|from|of|a|an|the|my|your)$/i.test(s))continue;
+    if(o&&/^(?:is|and|to|not|in|at|of|under|the|a|an)$/i.test(o))continue;
+    if(act==='say'&&/^(?:has|have|had|needs?|likes?|loves?|eats?|lives?|wants?|gets?|does|can|what|tell|explain)\b/i.test(s))continue;
+    if(act==='say'&&/\b(?:likes?|eats?|owns?|knows?|wants?|needs?|lives?|has|have|think|says?|thinks?)\b/i.test(s))continue;
+    if(act==='say'&&/^there$/i.test(s))continue;
+    if(/^(?:where|what|who) (?:does|do|is|are) .+ (?:from|born)$/i.test(line)&&rel==='where')continue;
+    if(act==='say'&&/^(?:not|at|in|of|the|is|are|has|hasn't|no|some)$/i.test(o))continue;
+    if(!s&&act!=='reverse'||!o&&(act==='say'||act==='check'||act==='reverse'))continue;
+    return {act,rel,s:initial(s),o,positive:d.yes};
+  }
+  // Read a new regular verb from a narrow, unambiguous third-person pattern.
+  // Further questions can use either its learned base or its inflected form.
+  if(words){
+    const tokens=line.split(' ');
+    for(let i=0;i<tokens.length;i++){
+      const v=small(tokens[i]);
+      const learned=words.get(v);
+      if(learned){
+        const copy=tokens.slice();copy[i]='admire';
+        const frame=parse(copy.join(' ')+(question?'?':''),seen);
+        if(frame?.rel==='v:admire')return {...frame,rel:'v:'+learned};
+      }
+    }
+    const parts=line.match(/^((?:[Tt]he |[Aa]n? )?[A-Z][a-z]+|(?:[Tt]he |[Aa]n? )[a-z]+) ([a-z]{3,}s) (.+)$/);
+    if(parts&&!question&&good(parts[1])&&good(parts[3])&&!badSlot.test(parts[2])&&
+       !/^(?:has|was|does|lives|this|looks|perhaps|sometimes|thinks|says|seems|exists|means|always|his|its|hers|these|those|goes|belongs|comes|works|uses|wants|tries|needs|gets|makes|has|tells|knows)$/.test(parts[2])){
+      const base=singular(parts[2]);
+      if(regular(base)===parts[2]&&!infinitives.has(base)&&!infinitives.has(parts[2])&&!isPlural(parts[1]))
+        return {act:'say',s:initial(parts[1]),rel:'v:'+base,o:parts[3],positive:true};
+    }
+  }
+  return null;
+}
+function role(r){
+  if(r==='be')return 'trait';
+  if(r.startsWith('v:'))return 'action';
+  return ['place','type','home','can'].includes(r)?r:'specific';
+}
+function form(r){
+  if(r==='type'||r.startsWith('cmp:'))return 'be';
+  if(r.startsWith('v:'))return 'action';
+  return r;
+}
+function render(s,r,o,positive,many=false){
+  const a=viewpoint(many&&s!=='I'&&!/^my /i.test(s)?initial(s).replace(/^[A-Z]/,x=>small(x)):s);
+  const person=/^I$/.test(a)?'self':many||/^(you|they|we)$/i.test(a)?'many':'one';
+  if(r==='type'){
+    if(person==='many'&&a!=='you'){
+      if(singular(small(o))===small(o))o=plural(o);
+    }else{
+      const k=singular(small(o));
+      if(k!==small(o))o=k;
+      o=(/^[aeiou]/i.test(o)?'an ':'a ')+o;
+    }
+  }
+  if(r.startsWith('cmp:'))o=r.slice(4)+' than '+viewpoint(o);
+  if(r==='age'&&o==='1')o='one';
+  const v=r.slice(2);
+  const result=decode(form(r),person,positive,a,viewpoint(o),v,course.verbs[v]||regular(v));
+  return {text:result.words.join(' ').replace('one years old','one year old'),spikes:result.spikes};
+}
+const simple=(text,extra={})=>({text,sources:[],spikes:0,accepted:[],skipped:[],...extra});
+const MAX=4096;
+class Mind{
+  constructor(){
+    this.bank=new BindingBank(2,MAX);
+    this.facts=new Map();this.rules=new Map();this.skills=new BindingBank(2,256);
+    this.terms=new Map();this.words=new Map();
+    this.index=new Map();
+    this.focus='';this.previous=null;
+  }
+  rule(line,origin=''){
+    // A worked comparison provides supervision for a shared composition gate.
+    // No entity, ordering or adjective-specific answer is built into that gate.
+    if(/^example:/i.test(line)&&line.length<=230){
+      const m=norm(line).match(/^example:\s*(.+?),\s*(.+?),\s*so\s+(.+)$/i);
+      if(!m)return false;
+      const [x,y,z]=m.slice(1).map(item=>parse(item,this.terms,this.words));
+      if(![x,y,z].every(f=>f?.act==='say'&&f.rel.startsWith('cmp:')&&f.rel===x.rel)||
+         !x.positive||!y.positive||key(x.o)!==key(y.s)||key(x.s)!==key(z.s)||
+         key(y.o)!==key(z.o)||new Set([key(x.s),key(y.s),key(y.o)]).size!==3)return false;
+      const id='skill:'+x.rel;
+      if(!this.rules.has(id)&&this.rules.size>=256)return false;
+      for(let i=0;i<2;i++)if(this.skills.train('join',x.rel,a=>a===Number(z.positive),true).ok)break;
+      this.rules.set(id,{id,skill:x.rel,line,origin});
+      return true;
+    }
+    const parts=norm(line).match(/^if (?:someone|somebody|a person|something|an object) (.+?), (?:then )?(?:they|it|he|she) (.+)$/i);
+    if(!parts||line.length>230)return false;
+    const [cond,result]=parts.slice(1).map(phrase=>parse('Alex '+phrase,this.terms,this.words));
+    if(![cond,result].every(f=>f?.act==='say'&&f.s==='Alex'&&f.positive))return false;
+    const id=JSON.stringify([cond.rel,key(cond.o),result.rel,key(result.o)]);
+    if(!this.rules.has(id)&&this.rules.size>=256)return false;
+    this.rules.set(id,{id,cond,result,line,origin});
+    return true;
+  }
+  learn(frame,source,correct=false,protect=false){
+    const {s,o,rel,positive}=frame;
+    const a=key(s), b=key(o);
+    if(!a||!b||personWords.test(s)||a===b&&rel==='type')return false;
+    const ctx=JSON.stringify([a,rel]),id=JSON.stringify([a,rel,b]);
+    const one=['place','home','named','age','born','from','on','under'].includes(rel)||
+      rel==='be'&&/^(my |your |the capital of )/i.test(s);
+    if(rel.startsWith('v:')&&!Object.hasOwn(course.verbs,rel.slice(2))){
+      const v=rel.slice(2);this.words.set(v,v);this.words.set(regular(v),v);
+    }
+    // Retire superseded facts. A correction can replace previous multi-valued facts too.
+    const removed=[];
+    for(const f of this.index.get(a)||[]){
+      if(f.rel!==rel||f.b===b)continue;
+      if(positive&&(correct||one||rel==='be'&&colours.has(small(o))&&colours.has(small(f.o))))removed.push(f);
+    }
+    if(protect&&this.facts.has(id)){
+      if(this.bank.read(ctx,b,true)!==Number(positive))return false;
+      return true;
+    }
+    if(protect&&removed.length)return false;
+    if(!this.facts.has(id)&&this.facts.size>=MAX&&!removed.length)return false;
+    for(const f of removed)this.drop(f.id);
+    // Reuse Lab 02 binding and delayed feedback for positive/negative evidence.
+    // No answer is available during replay unless the learned channel fires.
+    for(let i=0;i<2;i++){
+      const trial=this.bank.train(ctx,b,x=>x===Number(positive),hold(40,true));
+      if(trial.ok)break;
+    }
+    const previous=this.facts.get(id);
+    const record={id,a,b,s,o,rel,ctx,source,plural:isPlural(s)};
+    if(!this.index.has(a))this.index.set(a,new Set());
+    if(previous)this.index.get(a).delete(previous);
+    this.facts.set(id,record);this.index.get(a).add(record);
+    this.terms.set(a,s);if(!this.terms.has(b))this.terms.set(b,o);
+    return true;
+  }
+  drop(id){
+    const f=this.facts.get(id);
+    if(!f)return;
+    this.index.get(f.a).delete(f);
+    this.facts.delete(id);
+    this.bank.rows=this.bank.rows.filter(row=>row.ctx!==f.ctx||row.obj!==f.b);
+    if(!this.index.get(f.a).size)this.index.delete(f.a);
+    for(const k of [f.a,f.b]){
+      if(!this.index.has(k)&&![...this.facts.values()].some(t=>t.b===k))this.terms.delete(k);
+    }
+    this.previous=null;
+  }
+  read(text,continuation=false){
+    const accepted=[],skipped=[];
+    if(text.length>100000)return simple('Please give me at most 100,000 characters at a time.',{skipped:['Text too long']});
+    let last=continuation?this.focus:'';
+    const statements=text.replace(/\r/g,'').split(/(?<=[.!?;])\s+|\n/);
+    for(let line of statements){
+      line=line.trim();if(!line){last='';continue;}
+      if(/^(?:if |example:)/i.test(line)){
+        if(this.rule(line))accepted.push(line);else skipped.push(line);
+        last='';continue;
+      }
+      if(/ and /i.test(line)&&line.length<230&&!line.includes('?')){
+        const parts=norm(line).split(/ and /i);
+        const first=parse(parts[0],this.terms,this.words);
+        if(first?.act==='say'&&personWords.test(first.s)&&last&&!/^(i|you)$/i.test(last)){
+          parts[0]=last+parts[0].slice(first.s.length);first.s=last;
+        }
+        if(first?.act==='say'&&parts.length<=5&&!personWords.test(first.s)){
+          const expanded=[parts[0]];
+          for(const rest of parts.slice(1)){
+            const byItself=parse(rest,this.terms,this.words);
+            const sameSubject=parse(first.s+' '+rest,this.terms,this.words);
+            if(byItself?.act==='say')expanded.push(rest);
+            else if(sameSubject?.act==='say')expanded.push(first.s+' '+rest);
+            else if(first.rel.startsWith('v:')&&good(rest)&&!badSlot.test(rest))
+              expanded.push(parts[0].slice(0,parts[0].length-first.o.length)+rest);
+            else break;
+          }
+          if(expanded.length===parts.length){
+            const result=this.read(expanded.join('. ')+'.');
+            accepted.push(...result.accepted);skipped.push(...result.skipped);last=this.focus;
+            continue;
+          }
+        }
+      }
+      const frame=parse(line,this.terms,this.words);
+      if(!frame||frame.act!=='say'){skipped.push(line);last='';continue;}
+      if(personWords.test(frame.s)){
+        if(!last||/^(i|you)$/i.test(last)){skipped.push(line);continue;}
+        line=last+' '+norm(line).split(' ').slice(1).join(' ')+'.';
+        frame.s=last;
+      }
+      if(!this.learn(frame,line,/^(actually|correction|no)[,: ]/i.test(line))){skipped.push(line);continue;}
+      last=frame.s;accepted.push(line);
+    }
+    this.focus=last;this.previous=null;
+    const status=accepted.length?'I read '+accepted.length+' sentence'+(accepted.length===1?'':'s')+'.':'I couldn’t learn a fact from that.';
+    if(accepted.length===1&&!skipped.length){
+      if(/^(?:if |example:)/i.test(accepted[0]))return simple('I learned a new rule.',{accepted,skipped});
+      const f=parse(accepted[0],this.terms,this.words);
+      const ack=render(last,f.rel,f.o,f.positive,isPlural(last));
+      return simple('I learned that '+ack.text+'.',{accepted,skipped,spikes:ack.spikes});
+    }
+    return simple(status+(skipped.length?' I skipped '+skipped.length+'. Try one simple fact per sentence.':''),{accepted,skipped});
+  }
+  outgoing(a,active=true){
+    const candidates=[],queue=[{a,trail:[],kinds:[],seen:[a]}];
+    let spikes=0,steps=0;
+    while(queue.length&&steps++<256){
+      const state=queue.shift();
+      for(const f of this.index.get(state.a)||[]){
+        const value=this.bank.read(f.ctx,f.b,active);
+        if(value<0)continue;
+        const kinds=[...state.kinds,role(f.rel)];
+        const trail=[...state.trail,f.source];
+        let r=f.rel;
+        if(kinds.length>1&&f.rel.startsWith('cmp:')){
+          // An unseen adjective has no permission to propagate. A negative
+          // demonstration blocks composition, without asserting the opposite.
+          const rule=this.rules.get('skill:'+f.rel);
+          if(!rule||state.comparison!==f.rel||!value||state.seen.includes(f.b)||
+              this.skills.read('join',f.rel,true)!==1)continue;
+          if(kinds.length===2)trail.push((rule.origin?rule.origin+' · ':'')+rule.line);
+        }else if(kinds.length>1){
+          const result=route(kinds);spikes+=result.spikes;
+          if(result.token==='reject'||result.confidence<.60)continue;
+          if(result.token==='locate')r=kinds[0];
+        }
+        const old=candidates.find(h=>h.rel===r&&h.b===f.b);
+        if(!old)candidates.push({rel:r,o:f.o,b:f.b,positive:!!value,trail});
+        if(old&&!old.positive)continue;
+        if(value&&trail.length<6&&!state.seen.includes(f.b)&&this.index.has(f.b)&&queue.length<256){
+          queue.push({a:f.b,trail,kinds,comparison:f.rel.startsWith('cmp:')?f.rel:null,seen:state.seen.concat(f.b)});
+        }
+      }
+    }
+    // Bounded forward chaining of rules explicitly supplied in the text.
+    // The nearest directly retrieved evidence has priority over a derived link.
+    for(let i=0;i<candidates.length&&i<512;i++){
+      const h=candidates[i];
+      if(!h.positive||h.trail.length>=8)continue;
+      for(const rule of this.rules.values()){
+        if(rule.skill)continue;
+        const {cond,result}=rule;
+        if(h.rel!==cond.rel||h.b!==key(cond.o))continue;
+        const b=key(result.o);
+        if(candidates.some(x=>x.b===b&&x.rel===result.rel))continue;
+        candidates.push({rel:result.rel,o:result.o,b,positive:true,
+           trail:h.trail.concat((rule.origin?rule.origin+' · ':'')+rule.line)});
+      }
+    }
+    return {candidates,spikes};
+  }
+  answer(frame){
+    let {s,o,rel,act}=frame;
+    if(personWords.test(s))s=this.focus;
+    const a=key(s),b=key(o);
+    const any=r=>rel===r||rel==='all'||rel==='about'||rel==='where'&&localPlaces.includes(r)||
+       rel==='number'&&r==='v:have'||rel==='color'&&r==='be'||rel==='place'&&r==='home'||rel==='be'&&r==='type';
+    let responses=[],spikes=0;
+    if(act==='reverse'){
+      for(const k of this.index.keys()){
+        const info=this.outgoing(k);spikes+=info.spikes;
+        const h=info.candidates.find(h=>h.b===b&&any(h.rel)&&h.positive&&h.trail.length===1);
+        if(h)responses.push({...h,s:this.terms.get(k)});
+        if(responses.length===5)break;
+      }
+    }else{
+      if(!s)return simple('Which person or thing do you mean?');
+      const info=this.outgoing(a);spikes+=info.spikes;
+      const name=this.terms.get(a);
+      if(name&&small(name)===small(s))s=name;
+      if(/^i$/i.test(s)&&this.terms.has('my name')&&rel==='about') {
+        const nameInfo=this.outgoing('my name');
+        for(const h of nameInfo.candidates)if(h.positive&&h.rel==='be')info.candidates.unshift({...h,rel:'named'});
+      }
+      this.focus=s;
+      responses=info.candidates.filter(h=>any(h.rel)&&(rel!=='color'||colours.has(small(h.o)))&&
+                 (rel!=='number'||h.b.endsWith(' '+b))&&(act!=='check'||h.b===b)).map(h=>({...h,s}));
+      if(rel==='about')responses.sort((x,y)=>Number(y.rel==='type')-Number(x.rel==='type'));
+      if(rel==='color'&&responses.some(h=>h.positive))responses=responses.filter(h=>h.positive);
+    }
+    if(!responses.length){
+      this.previous=null;
+      return simple('I don’t know yet. Can you teach me?',{unknown:true,spikes});
+    }
+    const use=responses.slice(0,act==='check'?1:rel==='about'?2:5);
+    const sources=[...new Set(use.flatMap(r=>r.trail))];
+    const clauses=use.map(h=>{
+      const v=render(h.s,h.rel,h.o,h.positive,isPlural(h.s));spikes+=v.spikes;
+      return (act==='check'?(h.positive?'Yes, ':'No, ')+v.text:cap(v.text))+'.';
+    });
+    this.previous={sources,answer:clauses.join(' ')};
+    return simple(clauses.join(' '),{sources,spikes,inferred:use.some(h=>h.trail.length>1),unknown:false});
+  }
+  send(raw){
+    const text=raw.trim();
+    if(!text)return simple('What would you like to teach me?');
+    if(text.length>100000)return simple('Please give me a shorter passage.');
+    const line=norm(text),l=small(line);
+    if(/^(hello|hi|hey|good morning|good afternoon|good evening)( there)?$/.test(l)){
+      const name=this.outgoing('my name').candidates.find(h=>h.positive&&h.rel==='be');
+      return simple('Hello'+(name?', '+name.o:'')+'! What are we learning today?');
+    }
+    if(/^(thanks|thank you|thanks a lot)$/.test(l))return simple('You’re welcome!');
+    if(/^(bye|goodbye|see you)$/.test(l))return simple('Goodbye!');
+    if(/^(who are you|what are you|what is your name)$/.test(l))return simple('I’m NeuroGenesis. I learn simple facts from what you write.');
+    if(/^(help|what can you do|how are you)$/.test(l))return simple('I can read short facts and answer questions. Try “A fox is an animal. Foxes eat berries.” Then ask “What do foxes eat?”');
+    if(/^(why|how do you know|explain|why is that)$/.test(l)){
+      return this.previous?simple('I used these sentences. '+this.previous.sources.join(' '),{sources:this.previous.sources}):simple('Ask me a question first, then ask why.');
+    }
+    if(/^how can /i.test(line)){
+      const goal=parse(line.slice(4)+'?',this.terms,this.words);
+      if(goal?.act==='check'&&goal.rel==='can'){
+        const known=this.outgoing(key(goal.s)).candidates;
+        const match=known.find(c=>c.rel==='can'&&c.b===key(goal.o));
+        if(match)return this.answer(goal);
+        const queue=[{rel:goal.rel,b:key(goal.o),trace:[]}],seen=new Set();
+        while(queue.length&&seen.size<128){
+          const need=queue.shift(),id=JSON.stringify([need.rel,need.b]);
+          if(seen.has(id)||need.trace.length>=8)continue;
+          seen.add(id);
+          for(const rule of this.rules.values()){
+            if(rule.skill||rule.result.rel!==need.rel||key(rule.result.o)!==need.b)continue;
+            const premise=rule.cond, trace=[(rule.origin?rule.origin+' · ':'')+rule.line,...need.trace];
+            const next={rel:premise.rel,b:key(premise.o),trace};
+            if([...this.rules.values()].some(t=>!t.skill&&t.result.rel===next.rel&&key(t.result.o)===next.b)){
+              queue.push(next);continue;
+            }
+            const c=render(goal.s,premise.rel,premise.o,true,isPlural(goal.s));
+            return simple('One possible starting condition is that '+c.text+'.',{sources:trace,spikes:c.spikes});
+          }
+        }
+      }
+      return simple('I don’t know a way to do that yet.',{unknown:true});
+    }
+    const parts=text.split(/(?<=[.!?;])\s+|\n/).filter(s=>s.trim());
+    if(parts.length>1){
+      const tail=parse(parts.at(-1),this.terms,this.words);
+      if(tail&&tail.act!=='say'){
+        const report=this.read(parts.slice(0,-1).join(' '),true);
+        return {...this.answer(tail),accepted:report.accepted,skipped:report.skipped};
+      }
+      return this.read(text,true);
+    }
+    const f=parse(text,this.terms,this.words);
+    if(f&&f.act!=='say')return this.answer(f);
+    if(/\?$/.test(text))return simple('I didn’t understand that question. Try “What does Max need?” or “Where is Max?”',{unknown:true});
+    return this.read(text,true);
+  }
+  save(){
+    return JSON.stringify({format:'ng-english-1',rules:[...this.rules.values()].map(({line,origin})=>({line,origin})),facts:[...this.facts.values()].map(f=>({
+      s:f.s,o:f.o,rel:f.rel,positive:this.bank.read(f.ctx,f.b,true)===1,source:f.source
+    }))});
+  }
+  static load(json){
+    if(typeof json!=='string'||json.length>4000000)throw Error('Size');
+    const data=JSON.parse(json);
+    if(data?.format!=='ng-english-1'||!Array.isArray(data.facts)||data.facts.length>MAX)throw Error('Format');
+    const next=new Mind();
+    for(const f of data.facts){
+      if(!f||typeof f.positive!=='boolean'||typeof f.source!=='string'||f.source.length>500||
+        ![f.s,f.o].every(x=>typeof x==='string'&&x.length>0&&x.length<=230&&good(x))||
+        typeof f.rel!=='string'||!(['be',...localPlaces,'type','named','age','can','from','born'].includes(f.rel)||
+         /^cmp:(?:more |less )?[a-z]+$/.test(f.rel)||f.rel.startsWith('v:')&&(Object.hasOwn(course.verbs,f.rel.slice(2))||/^v:[a-z]{3,220}$/.test(f.rel))))throw Error('Invalid memory');
+      if(!next.learn(f,f.source))throw Error('Invalid statement');
+    }
+    if(!Array.isArray(data.rules)||data.rules.length>256)throw Error('Invalid rules');
+    for(const rule of data.rules){
+      if(typeof rule.line!=='string'||typeof rule.origin!=='string'||rule.origin.length>100||
+        !next.rule(rule.line,rule.origin))throw Error('Invalid rule');
+    }
+    if(next.facts.size!==data.facts.length)throw Error('Duplicate or contradictory data');
+    return next;
+  }
+}
+function scan(text){
+  const local=new Mind();
+  const report=local.read(text);
+  return {memory:JSON.parse(local.save()),skipped:report.skipped,accepted:report.accepted.length};
+}
+function merge(mind,pages){
+  const skipped=[],conflicts=[];
+  let count=0;
+  for(const {name,result} of pages){
+    const origin=String(name).slice(0,100);
+    const label=origin?origin+' · ':'';
+    for(const line of result.skipped)skipped.push(label+line);
+    for(const f of result.memory.facts){
+      const citation=label+f.source;
+      if(!mind.learn(f,citation,false,true))conflicts.push(citation);
+      else count++;
+    }
+    for(const r of result.memory.rules){
+      if(mind.rule(r.line,origin))count++;else conflicts.push(label+r.line);
+    }
+  }
+  mind.previous=null;mind.focus='';
+  return {count,skipped,conflicts};
+}
+return {Mind,route,decode,parse,key,render,scan,merge,version:3};
+})();
+if(typeof module!=='undefined')module.exports=NGEnglish;
+
+'use strict';
+// Shared by the offline lab, the simulator and the evaluation harness.
+const NGGrowth=(()=>{
+const E=typeof module!=='undefined'?require('../english/mind.js'):NGEnglish;
+const id=(...parts)=>JSON.stringify(parts);
+function list(map,k){
+  if(!map.has(k))map.set(k,[]);
+  return map.get(k);
+}
+
+// Use only the polarity that the original binding cells can actually retrieve.
+function factsOf(mind){
+  const channels=new Map();
+  for(const row of mind.bank.rows)channels.set(id(row.ctx,row.obj),row.w.findIndex(w=>w>=1));
+  const facts=[];
+  for(const f of mind.facts.values()){
+    const channel=channels.get(id(f.ctx,f.b));
+    if(channel===0||channel===1)facts.push({...f,positive:!!channel});
+  }
+  return facts;
+}
+class Evidence {
+  constructor(facts){
+    this.edges=new Map();
+    this.direct=new Map();
+    this.ends=new Map();
+    for(const f of facts)this.direct.set(id(f.a,f.rel,f.b),f);
+    for(const f of this.direct.values()){
+      list(this.edges,f.a).push(f);
+      list(this.ends,id(f.a,f.b)).push(f);
+    }
+  }
+  // Closed triangles supply votes. An open path supplies a possible question.
+  *paths(){
+    let budget=100000;
+    for(const x of this.direct.values()){
+      if(!x.positive||x.a===x.b)continue;
+      for(const y of this.edges.get(x.b)||[]){
+        if(--budget<0)throw new RangeError('Too many paths. Use a smaller lesson.');
+        if(!y.positive||y.b===x.a||y.b===x.b)continue;
+        yield [x,y];
+      }
+    }
+  }
+  consolidate(){
+    const groups=new Map();
+    let budget=100000;
+    for(const [x,y] of this.paths()){
+      for(const z of this.ends.get(id(x.a,y.b))||[]){
+        if(--budget<0)throw new RangeError('Too many conclusions. Use a smaller lesson.');
+        const k=id(x.rel,y.rel,z.rel);
+        if(!groups.has(k))groups.set(k,{left:x.rel,right:y.rel,out:z.rel,votes:new Map()});
+        const {votes}=groups.get(k), v=z.positive?1:-1;
+        // One vote per starting subject, even with many intermediate paths.
+        votes.set(x.a,!votes.has(x.a)||votes.get(x.a)===v?v:0);
+      }
+    }
+    const rules=[];
+    for(const {left,right,out,votes} of groups.values()){
+      let yes=0,no=0;
+      for(const v of votes.values()){yes+=Number(v>0);no+=Number(v<0)}
+      const n=yes+no,weight=(Math.max(yes,no)+1)/(n+2);
+      rules.push({left,right,out,yes,no,n,weight,positive:yes>no,active:n>=6&&weight>=.8});
+    }
+    return rules;
+  }
+  // An unanswered question is never a vote. Only a separate teacher can answer it.
+  questions(rules){
+    const pairs=new Map(), offered=new Set(), result=[];
+    for(const r of rules)if(!r.active)list(pairs,id(r.left,r.right)).push(r);
+    let budget=100000;
+    for(const [x,y] of this.paths()){
+      for(const rule of pairs.get(id(x.rel,y.rel))||[]){
+        if(--budget<0)throw new RangeError('Too many questions. Use a smaller lesson.');
+        const k=id(x.a,rule.out,y.b);
+        if(this.direct.has(k)||offered.has(k))continue;
+        offered.add(k);
+        result.push({a:x.a,s:x.s,b:y.b,o:y.o,rel:rule.out,rule,source:[x.source,y.source]});
+      }
+    }
+    return result;
+  }
+  infer(a,rules){
+    const pairs=new Map();
+    for(const r of rules)if(r.active)list(pairs,id(r.left,r.right)).push(r);
+    const found=new Map(),out=[];
+    let frontier=[],budget=8192;
+    for(const f of this.edges.get(a)||[]){
+      const h={rel:f.rel,o:f.o,b:f.b,positive:f.positive,trail:[f.source]};
+      found.set(id(h.rel,h.b),h);
+      out.push(h);
+      if(f.positive)frontier.push({...h,path:[a,h.b]});
+    }
+    // Breadth first. Prefer direct evidence, then shorter proofs. Suppress ties
+    // with opposite signs at the same depth, including their descendants.
+    for(let depth=2;depth<=6&&frontier.length;depth++){
+      const layer=new Map();
+      for(const h of frontier){
+        for(const y of this.edges.get(h.b)||[]){
+          if(--budget<0)return {candidates:out,truncated:true,spikes:0};
+          if(!y.positive||h.path.includes(y.b))continue;
+          for(const r of pairs.get(id(h.rel,y.rel))||[]){
+            if(--budget<0)return {candidates:out,truncated:true,spikes:0};
+            const k=id(r.out,y.b);
+            if(found.has(k))continue;
+            if(layer.has(k)){
+              if(layer.get(k)?.positive!==r.positive)layer.set(k,null);
+              continue;
+            }
+            const summary=describe(r)+' ('+r.yes+' yes, '+r.no+' no)';
+            layer.set(k,{rel:r.out,o:y.o,b:y.b,positive:r.positive,path:h.path.concat(y.b),
+              trail:h.trail.concat(y.source,summary)});
+          }
+        }
+      }
+      frontier=[];
+      for(const [k,h] of layer){
+        found.set(k,h);
+        if(h){out.push(h);if(h.positive)frontier.push(h)}
+      }
+    }
+    return {candidates:out,truncated:false,spikes:0};
+  }
+}
+const label=r=>r.replace(/^cmp:(.*)$/,'$1 than').replace(/^v:/,'');
+function describe(r){
+  return label(r.left)+' + '+label(r.right)+' → '+(r.positive?'':'no ')+label(r.out);
+}
+function choose(questions){
+  // Spend the next label on a promising but unfinished rule.
+  return questions.reduce((best,q)=>!best||q.rule.weight>best.rule.weight?q:best,null);
+}
+class Student extends E.Mind {
+  constructor(){
+    super();
+    this.snapshot=null;
+  }
+  learn(...args){this.snapshot=null;return super.learn(...args)}
+  drop(k){this.snapshot=null;super.drop(k)}
+  rule(line){
+    // No special composition gate or supplied if-then rules in this experiment.
+    if(line.length>230)return false;
+    const match=line.match(/^example:\s*(.+?),\s*(.+?),\s*so\s+(.+)$/i);
+    if(!match)return false;
+    const lines=match.slice(1).map(t=>t.replace(/[.!]$/,'')+'.');
+    const frames=lines.map(t=>E.parse(t,this.terms,this.words));
+    if(frames.some(f=>f?.act!=='say')||this.facts.size+3>4096)return false;
+    if(frames.some(f=>/^(i|he|she|it|you|we|they)$/i.test(f.s)||
+      f.rel==='type'&&E.key(f.s)===E.key(f.o)))return false;
+    return frames.every((f,i)=>this.learn(f,lines[i]));
+  }
+  consolidate(){
+    if(!this.snapshot){
+      const graph=new Evidence(factsOf(this));
+      this.snapshot={graph,rules:graph.consolidate()};
+    }
+    return this.snapshot;
+  }
+  outgoing(a){
+    const {graph,rules}=this.consolidate();
+    return graph.infer(a,rules);
+  }
+  nextQuestion(){
+    const {graph,rules}=this.consolidate();
+    const q=choose(graph.questions(rules));
+    if(!q)return null;
+    const text=E.render(q.s,q.rel,q.o,true,false).text;
+    return {...q,text:'Is this true? “'+text+'.”'};
+  }
+  verify(q,positive){
+    if(!q||typeof positive!=='boolean')return false;
+    const {graph,rules}=this.consolidate();
+    const open=graph.questions(rules).find(x=>x.a===q.a&&x.rel===q.rel&&x.b===q.b);
+    if(!open)return false;
+    const {s,rel,o}=open;
+    const source=E.render(s,rel,o,positive,false).text+'.';
+    return this.learn({s,rel,o,positive},source);
+  }
+  static load(json){
+    const base=E.Mind.load(json);
+    if(base.rules.size)throw Error('This experiment accepts fact-only memories.');
+    return Object.assign(new Student(),base);
+  }
+}
+return {Student,Evidence,factsOf,choose,describe};
+})();
+if(typeof module!=='undefined')module.exports=NGGrowth;
+
+'use strict';
+const NGWorld=(()=>{
+function random(seed){
+  return ()=>{
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  };
+}
+function shuffle(xs,rng){
+  const out=xs.slice();
+  for(let i=out.length-1;i>0;i--){
+    const j=Math.floor(rng()*(i+1));
+    [out[i],out[j]]=[out[j],out[i]];
+  }
+  return out;
+}
+function layout(seed,n=24){
+  const rng=random(seed),rooms=shuffle(Array.from({length:n},(_,i)=>i),rng);
+  const map=[];
+  for(const [i,room] of rooms.entries()){
+    const paths=[rooms[(i+n-1)%n],rooms[(i+1)%n]];
+    const options=rooms.filter(x=>x!==room&&!paths.includes(x));
+    paths.push(options[Math.floor(rng()*options.length)]);
+    map[room]=shuffle(paths,rng);
+  }
+  return map;
+}
+// The learner is never passed a world, the generator or the targets during play.
+class Explorer{
+  constructor(seed){
+    this.rows=new Map();this.rng=random(seed);
+    this.coverage=0;this.steps=0;
+  }
+  observe(room,action,next){
+    if(!this.rows.has(room))this.rows.set(room,Array(3).fill(null));
+    const row=this.rows.get(room);
+    if(row[action]===null)this.coverage++;
+    row[action]=next;
+    this.steps++;
+  }
+  search(start,match){
+    const todo=[{room:start,path:[]}],seen=new Set([start]);
+    for(const {room,path} of todo){
+      if(match(room))return path;
+      for(const [a,b] of (this.rows.get(room)||[]).entries()){
+        if(b!==null&&!seen.has(b)){
+          seen.add(b);
+          todo.push({room:b,path:path.concat(a)});
+        }
+      }
+    }
+    return null;
+  }
+  plan(start,goal){return this.search(start,room=>room===goal)}
+  select(room,directed=true){
+    const pick=xs=>xs[Math.floor(this.rng()*xs.length)];
+    if(directed){
+      const missing=r=>[0,1,2].filter(a=>this.rows.get(r)?.[a]==null);
+      const actions=missing(room);
+      if(actions.length)return pick(actions);
+      const path=this.search(room,r=>missing(r).length>0);
+      if(path)return path[0];
+    }
+    return pick([0,1,2]);
+  }
+}
+return {random,shuffle,layout,Explorer};
+})();
+if(typeof module!=='undefined')module.exports=NGWorld;
+
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const set=(id,txt)=>{$(id).textContent=txt};
+const el=(tag,txt='')=>{const n=document.createElement(tag);n.textContent=txt;return n};
+function on(id,fn){
+  $(id).onclick=()=>{try{fn()}catch(e){set('feedback',e.message)}};
+}
+function tab(reading){
+  $('reading').hidden=!reading;$('navigation').hidden=reading;
+  $('readingTab').setAttribute('aria-pressed',reading);
+  $('worldTab').setAttribute('aria-pressed',!reading);
+}
+on('readingTab',()=>tab(true));on('worldTab',()=>tab(false));
+const {Student,describe}=NGGrowth;
+const initial='Nova is taller than Fern. Fern is taller than Reed.';
+let reader,current,qIndex=0,starter;
+const names=['Ari Ben Jen','Mira Leo Ray','Ella June Kit','Noa Jade Ivy','Finn Eve Vera','Zoe Max Ada','Eli Jo Oli','Esme Lou Lara'];
+function answer(){
+  const line=$('question').value.trim();
+  const f=NGEnglish.parse(line,reader.terms,reader.words);
+  const r=f&&f.act!=='say'?reader.answer(f):{text:'Try a short question like “Where does Sam live?”',unknown:true,sources:[]};
+  set('answer',r.text);set('mode',r.unknown?'Unknown':r.inferred?'Inferred':'Direct');
+  $('sources').replaceChildren(...r.sources.map(s=>el('li',s)));
+}
+function refresh(status){
+  set('feedback',status);
+  set('facts',reader.facts.size);set('factLabel',reader.facts.size===1?'fact':'facts');
+  const facts=[...reader.facts.values()];
+  set('starting',starter?initial:facts.slice(-2).map(f=>f.source).join(' ')||'Memory is empty.');
+  set('memoryHeading',starter?'Starting facts':'Latest facts');
+  $('memory').replaceChildren(...facts.map(f=>el('li',f.source)));
+  $('verify').hidden=true;
+  $('rules').replaceChildren();set('active','–');set('candidates','–');
+  set('mode','Paused');set('answer','The lesson is too dense. Reset the reader to continue.');
+  $('sources').replaceChildren();
+  const {rules}=reader.consolidate();
+  set('active',rules.filter(r=>r.active).length);set('candidates',rules.length);
+  set('patternLabel',rules.length===1?'pattern':'patterns');
+  for(const r of rules){
+    const box=el('div');box.className='rule';
+    const meter=el('div');meter.className='track';
+    const bar=el('div');bar.style.width=(100*r.weight)+'%';
+    if(!r.active)bar.style.background='#ce8b33';
+    meter.append(bar);
+    box.append(el('strong',describe(r)),meter,el('span',
+      (r.active?'Active':'Collecting evidence')+' · '+r.yes+' yes / '+r.no+' no · '+(100*r.weight).toFixed(1)+'%'));
+    $('rules').append(box);
+  }
+  current=reader.nextQuestion();
+  if(current){$('verify').hidden=false;set('verifyText',current.text)}
+  answer();
+}
+function reset(example){
+  reader=new Student();qIndex=0;starter=example;
+  if(example)reader.read(initial);
+  $('question').value='Is Nova taller than Reed?';
+  $('lesson').value='';refresh(example?'Waiting for a complete example.':'Reader cleared.');
+}
+function read(text){
+  const r=reader.read(text);
+  const skips=r.skipped.length?' Skipped '+r.skipped.length+' including “'+r.skipped[0].slice(0,95)+'”.':'';
+  refresh('Accepted '+r.accepted.length+' statements.'+skips);
+}
+function cases(n,negative=false){
+  const lesson=[];
+  for(let i=0;i<n;i++){
+    let group;
+    do{
+      const k=qIndex++,suffix=k<names.length?'':String(Math.floor(k/names.length));
+      group=names[k%names.length].split(' ').map(t=>t+suffix);
+    }while(group.some(t=>reader.terms.has(NGEnglish.key(t))));
+    const [a,b,c]=group;
+    lesson.push(a+' is taller than '+b+'. '+b+' is taller than '+c+'. '+a+' is '+(negative?'not ':'')+'taller than '+c+'.');
+  }
+  $('lesson').value=lesson.join('\n');read($('lesson').value);
+}
+$('ask').onsubmit=e=>{e.preventDefault();try{answer()}catch(e){set('feedback',e.message)}};
+on('six',()=>cases(6));on('one',()=>cases(1));on('counter',()=>cases(1,true));
+on('yes',()=>{if(reader.verify(current,true))refresh('Recorded a positive example.')});
+on('no',()=>{if(reader.verify(current,false))refresh('Recorded a negative example.')});
+on('read',()=>read($('lesson').value));
+on('reset',()=>{if(confirm('Replace this memory with the starting facts?'))reset(true)});
+on('empty',()=>{if(confirm('Clear all facts from this tab?'))reset(false)});
+on('save',()=>{
+  const a=el('a');
+  a.href=URL.createObjectURL(new Blob([reader.save()],{type:'application/json'}));
+  a.download='neurogenesis-growth-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+on('load',()=>$('file').click());
+$('file').onchange=async()=>{
+  try{
+    const file=$('file').files[0];if(!file)return;
+    if(file.size>4000000)throw Error('Memory file too large.');
+    const candidate=Student.load(await file.text());
+    candidate.nextQuestion();
+    if(!reader.facts.size||confirm('Replace this tab’s memory with the loaded file?')){
+      reader=candidate;starter=false;refresh('Loaded memory.');
+    }
+  }catch(e){set('feedback','Could not load memory. '+e.message)}
+  $('file').value='';
+};
+reset(true);
+
+const {Explorer,layout}=NGWorld;
+let seed=740,map,agent,room;
+for(let i=0;i<24;i++)$('goal').add(new Option(i,i));
+$('goal').value='17';
+const doors=['A','B','C'];
+function paint(note=''){
+  const goal=Number($('goal').value),path=agent.plan(room,goal);
+  const proposed=[],known=new Set([room]);
+  let i=room;
+  for(const a of path||[]){const next=agent.rows.get(i)[a];proposed.push([i,next]);i=next}
+  // Draw only observed transitions. The visual arrangement is independent of the world.
+  const point=n=>[46+(n%6)*74,46+Math.floor(n/6)*82];
+  function link(from,to,route){
+    const [x,y]=point(from),[u,v]=point(to);
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(route?'#ffd484':'#a2daca')+'" stroke-width="'+(route?4:1.2)+'" opacity="'+(route?1:.24)+'"/>';
+  }
+  let lines='',dots='';
+  for(const [x,row] of agent.rows){
+    known.add(x);
+    for(const y of row)if(y!==null){known.add(y);lines+=link(x,y,false)}
+  }
+  for(const [a,b] of proposed)lines+=link(a,b,true);
+  for(let n=0;n<24;n++){
+    const [x,y]=point(n),color=n===room?'#baf6d1':n===goal?'#ffd484':known.has(n)?'#6b938c':'#224845';
+    dots+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="'+color+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-family="monospace" fill="'+(known.has(n)||n===goal?'#072c2a':'#adcec2')+'">'+n+'</text>';
+  }
+  $('world').innerHTML='<svg viewBox="0 0 462 338" role="img" aria-label="Learned connections between numbered rooms">'+lines+dots+'</svg>';
+  set('worldID','Map '+seed);set('steps',agent.steps);set('coverage',agent.coverage);
+  set('routeText',!path?'No known route from '+room+' to '+goal+'.':!path.length?'Already in room '+room+'.':
+    [room,...proposed.map(x=>x[1])].join(' → ')+' · Doors '+path.map(x=>doors[x]).join(' '));
+  $('travel').disabled=!path?.length;
+  set('state',note);
+}
+function start(){agent=new Explorer(seed+987);map=layout(seed);room=0;paint()}
+function move(a){
+  const next=map[room][a];
+  agent.observe(room,a,next);room=next;
+}
+function steps(n){
+  let last='';
+  for(let j=0;j<n;j++){
+    const a=agent.select(room,$('strategy').value==='directed');
+    last='Room '+room+' · Door '+doors[a];move(a);
+  }
+  paint(last+' led to room '+room+'.');
+}
+on('travel',()=>{
+  const path=agent.plan(room,Number($('goal').value));
+  for(const a of path||[]){
+    const expected=agent.rows.get(room)[a];move(a);
+    if(room!==expected){paint('The door moved. Learned its new destination and stopped.');return}
+  }
+  paint('Reached the goal in '+path.length+' steps.');
+});
+$('goal').onchange=()=>paint();$('strategy').onchange=start;
+on('again',start);on('new',()=>{seed++;start()});
+on('change',()=>{map=layout(++seed);paint('The doors have moved. Predictions still use the previous map.')});
+on('step',()=>steps(1));on('many',()=>steps(24));on('fast',()=>steps(144));
+start();
+})();
+</script>
+</body>
+</html>
