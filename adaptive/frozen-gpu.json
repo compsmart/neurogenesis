@@ -1,0 +1,148 @@
+{
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.1+cu124",
+  "seed": 9300201,
+  "rows": [
+    {
+      "a": 4,
+      "n": 512,
+      "bytes": 2000,
+      "compile_ms": 0.8906139992177486,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 451,
+        "many": 512,
+        "ambiguous": 244,
+        "collision": 111
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 1.2827547965571284,
+        "compiled": 0.2717713941819966,
+        "validated": 0.4856465966440737,
+        "solver": 0.26222190354019403
+      }
+    },
+    {
+      "a": 4,
+      "n": 8192,
+      "bytes": 2000,
+      "compile_ms": 0.8705455111339688,
+      "correct": {
+        "missing": 8192,
+        "direct": 8192,
+        "mixed": 7353,
+        "many": 8192,
+        "ambiguous": 4139,
+        "collision": 2004
+      },
+      "max_error": 4.470348358154297e-08,
+      "decisions_changed": 0,
+      "comparisons": 49152,
+      "ms": {
+        "spike": 1.3111744774505496,
+        "compiled": 0.27855150983668864,
+        "validated": 0.49846572801470757,
+        "solver": 0.2707789826672524
+      }
+    },
+    {
+      "a": 6,
+      "n": 512,
+      "bytes": 5488,
+      "compile_ms": 0.8722865022718906,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 461,
+        "many": 512,
+        "ambiguous": 258,
+        "collision": 94
+      },
+      "max_error": 2.9802322387695312e-08,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 1.3080621953122318,
+        "compiled": 0.27299250941723585,
+        "validated": 0.48756300238892436,
+        "solver": 0.2641521976329386
+      }
+    },
+    {
+      "a": 8,
+      "n": 512,
+      "bytes": 11664,
+      "compile_ms": 0.8863249677233398,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 463,
+        "many": 512,
+        "ambiguous": 250,
+        "collision": 73
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 1.299384399317205,
+        "compiled": 0.2744609955698252,
+        "validated": 0.48808440333232284,
+        "solver": 0.2643686952069402
+      }
+    },
+    {
+      "a": 16,
+      "n": 512,
+      "bytes": 78608,
+      "compile_ms": 0.8753555011935532,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 451,
+        "many": 512,
+        "ambiguous": 260,
+        "collision": 38
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 1.2955498998053372,
+        "compiled": 0.2759480965323746,
+        "validated": 0.49746690783649683,
+        "solver": 0.2654811949469149
+      }
+    },
+    {
+      "a": 32,
+      "n": 512,
+      "bytes": 574992,
+      "compile_ms": 3.1358689884655178,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 470,
+        "many": 512,
+        "ambiguous": 266,
+        "collision": 20
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 1.290319999679923,
+        "compiled": 0.2770816092379391,
+        "validated": 0.5009167012758553,
+        "solver": 0.267617404460907
+      }
+    }
+  ],
+  "parity": {
+    "match": true
+  }
+}

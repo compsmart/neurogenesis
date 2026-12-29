@@ -1,68 +1,64 @@
 # NeuroGenesis
 
-NeuroGenesis is an open research project exploring whether useful learning and intelligent behaviour can emerge from a biologically inspired, cellular cognitive system.
+NeuroGenesis is a research project on learning through local feedback, working memory and spiking circuits. The experiments ask when a system can reuse what it learned to answer a new question. Each lab runs offline and exposes the mechanisms behind its answers.
 
-> Can a system built from neuron-like cells, local synaptic adaptation, recurrent circuits, memory mechanisms and embodied interaction acquire reusable skills and demonstrate generalisation without relying on a language model to produce its answers?
+## Try adaptive memory
 
-This is a falsifiable research question, not a claim that a human brain has been recreated. Biological inspiration supplies hypotheses; measured behaviour supplies evidence.
+[Download the Lab 02 demo](https://raw.githubusercontent.com/compsmart/neurogenesis/main/NeuroGenesis-Adaptive.html) and open the saved HTML file in a browser. You can also [download the repository](https://github.com/compsmart/neurogenesis/archive/refs/heads/main.zip), extract it and open **NeuroGenesis-Adaptive.html**. The demo includes a trained checkpoint. No installation, GPU or API key is required.
 
-## Principles
+1. Choose **Check answer** to test the missing fourth pair. Solid lines show what the circuit remembers. The dashed line shows its prediction.
+2. Choose **Add exception** and check again. The target changed, but the circuit still has the same evidence.
+3. Choose **Teach queried pair** and check again. Reward updates the local memory while the shared predictor stays fixed.
+4. Switch off the three-cell loop at 128 ticks, then shorten the delay to four ticks. The stored associations become accessible again.
 
-- **Learning, not lookup:** acquire skills from experience rather than hidden task-specific rules or canned responses.
-- **No LLM answer generator:** the evaluated agent must produce behaviour from its own state and learned dynamics.
-- **Mechanistic transparency:** expose cell activity, synaptic changes, memory, routing and reward signals.
-- **Falsifiability:** define success criteria before experiments; report negative results and baselines.
-- **Reproducibility:** record seeds, configurations, code revisions, datasets and metrics.
-- **Biological humility:** distinguish inspired abstractions from validated neuroscience.
+[Lab 02 guide](adaptive/README.md) · [Experiment plan](adaptive/PLAN.md) · [GPU results](adaptive/RESULTS.md) · [Next experiment](docs/ROADMAP.md#next-experiment)
 
-## Run the delayed cue experiment
+## What the tests showed
 
-Download and extract the repository, then open **index.html** in a browser. Click **Test all cues**, **Train 128 trials**, then **Change rule** and train again. Try disabling context retention. Save and load JSON to continue a run.
+We trained a spiking predictor on four-action demonstrations and evaluated it on fresh synthetic worlds. The same 512 worlds per condition were reused across three initialisations. These are counts per seed. The test harness supplies the sequence of mappings for multistep tasks.
 
-The first working circuit uses 150 cells and 2,944 synapses. Motor spike counts select actions. A scalar reward changes eligible synapses. See the [model, results and limitations](LAB.md) and [per-seed measurements](results.json).
+| Lab 02 test | Correct | What it tests |
+|---|---:|---|
+| One missing link in a one-to-one mapping | 512/512 | Completing a relationship from the other three pairs |
+| Six actions with the four-action weights | 512/512 | Transfer to a larger set of choices |
+| Eight steps with consistent rules | 512/512 | Executing a supplied sequence |
+| Eight steps with possible hidden exceptions | 381/512 | How errors accumulate |
+| Hidden exceptions before and after feedback | 0/512 → 512/512 | Limits of inference and the effect of teaching |
 
-Run `node --test test.js ui.test.js` and `node benchmark.js` with Node 24. Run `node build.js` to generate a standalone demo that trains on launch.
+The matched conventional network, a small Transformer and a hand-written solver tied the spiking predictor on the main four-action tasks. The conventional network trained and evaluated faster. The spiking model uses engineered inputs and offline gradient training alongside local reward updates. These tests establish narrow transfer under structured rules. General reasoning, biological fidelity and energy advantages remain open questions.
 
-Both [original prototypes](legacy/) are archived. They used text retrieval for answers. This new experiment demonstrates a bounded association task. The wider v1.0 research architecture remains a proposal.
+## Reproduce the results
 
-## Proposed architecture
+From the repository root, verify both archived GPU runs and the earlier validation with Python 3.10+ and the standard library. Run the JavaScript checks with Node 24.
 
-1. Cellular units with membrane-like state, activation dynamics and configurable cell classes.
-2. Synapses with weights, delays, eligibility traces and local plasticity.
-3. Dendritic compartments for nonlinear integration.
-4. Excitatory and inhibitory populations with homeostatic regulation.
-5. Neuromodulatory signals for reward, salience and learning control.
-6. Recurrent cortical-style circuits for hierarchical and temporal processing.
-7. Hippocampal-style episodic memory and replay.
-8. Thalamic-style routing and attentional gating.
-9. An environment supplying observations, actions and consequences.
+```sh
+python adaptive/verify.py
+python validate/verify.py
+node adaptive/test_circuit.js
+node --test test.js ui.test.js
+```
 
-These are testable engineering abstractions, not one-to-one anatomical equivalents.
+For the Python mechanism tests and retraining, install PyTorch 2.5.1 for your platform. Follow the [CPU and CUDA instructions](adaptive/README.md#reproduce). These commands use local hardware. The repository includes the trained weights, per-world test outcomes, experiment logs and checksums.
 
-## First milestones
+## Experiments in this repository
 
-- Establish a deterministic, inspectable cellular simulation core.
-- Demonstrate stable activity and controllable plasticity.
-- Learn simple associations from interaction.
-- Demonstrate delayed recall and sequence prediction.
-- Test compositional generalisation on held-out combinations.
-- Compare against appropriate simple and conventional neural baselines.
-- Run ablations to establish which mechanisms contribute.
+| Experiment | Entry point | Evidence |
+|---|---|---|
+| Lab 02 · Adaptive memory | [Standalone HTML](NeuroGenesis-Adaptive.html) and [PyTorch source](adaptive/experiment.py) | [Memory, transfer, baselines and performance](adaptive/RESULTS.md) |
+| Lab 01 · Delayed cues | [Open index.html locally](index.html) and [inspect the circuit](brain.js) | [Model and limitations](LAB.md) and [per-seed results](results.json) |
+| Lab 01 · Transfer audit | [GPU and CPU benchmark](validate/README.md) | [Counterbalanced tests and controls](validate/RESULTS.md) |
+| Earlier prototypes | [Archived demos](legacy/) | Text retrieval supplied the answers in these demos |
 
-## Repository guide
+Lab 01 uses 150 model cells and 2,944 synapses. Try **Test all cues**, **Train 128 trials**, then **Change rule** and train again. Lab 02 uses a different memory and task. Directly comparing their percentages would conflate those changes.
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Experiments](docs/EXPERIMENTS.md)
-- [Benchmarks](docs/BENCHMARKS.md)
-- [Scientific basis](docs/SCIENTIFIC_BASIS.md)
+## Research documentation
+
+- [Current designs and proposed architecture](docs/ARCHITECTURE.md)
+- [Roadmap and open questions](docs/ROADMAP.md)
+- [Experiments and interventions](docs/EXPERIMENTS.md)
+- [Benchmarks and evaluation](docs/BENCHMARKS.md)
+- [Scientific basis and reading](docs/SCIENTIFIC_BASIS.md)
 - [Contributing](CONTRIBUTING.md)
-
-## What would count as progress?
-
-Memorising training examples is not enough. Strong evidence would include learning from interaction, retaining information, using learned components in novel combinations, adapting when the environment changes, and outperforming appropriately matched baselines.
-
-No single benchmark proves intelligence. Results should be reported as a portfolio of capabilities, with limitations explicit.
 
 ## Licence
 

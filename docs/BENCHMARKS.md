@@ -1,5 +1,20 @@
 # Benchmarks and evaluation
 
+## Published evaluations
+
+| Suite | Unit of evaluation | Read first |
+|---|---|---|
+| Delayed cues | Ten seeds with repeated probes per cue | [Original protocol](../LAB.md) |
+| GPU transfer audit | 96 stress worlds, each replayed under three label rotations in the follow-up | [Audit results](../validate/RESULTS.md) |
+| Adaptive memory | 512 worlds per primary condition, reused for three training initialisations | [Plan](../adaptive/PLAN.md) and [results](../adaptive/RESULTS.md) |
+| Frozen predictor | 64,512 paired software comparisons across six configurations | [Optimisation](../adaptive/frozen.py) and [GPU timings](../adaptive/frozen-gpu.json) |
+
+Run `python validate/verify.py` and `python adaptive/verify.py` from the repository root to verify the archived counts and payloads. Retraining uses the [Lab 02 commands](../adaptive/README.md#reproduce). The two labs use different input representations, action counts and training procedures.
+
+### Timing boundaries
+
+The primary Lab 02 comparison measures training and prediction separately. Prediction starts with an existing replay matrix. The follow-up measures frozen scoring on a separate RTX 3090, with and without input validation. Compare timings within each run. They exclude memory acquisition, provisioning and power measurement. The checksummed logs support score reproduction and software comparisons. They contain no measurements of energy consumption.
+
 ## Purpose
 
 Measure whether NeuroGenesis learns useful behaviour, its computational cost, and which mechanisms contribute. Results must be reproducible and resistant to leakage.

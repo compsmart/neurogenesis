@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroGenesis · Adaptive memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f38;background:#f3f5f2;font:15px/1.5 system-ui,sans-serif}
+main,header{width:min(1140px,94%);margin:auto}header,.row,.pair{display:flex;align-items:center;gap:12px}
+header{height:74px;border-bottom:1px solid #d5dedb}header strong{font-size:21px;letter-spacing:-.9px}
+header svg{width:34px}.push{margin-left:auto}.tag,label,small{font-size:13px;color:#516872}
+.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.55px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.55px}
+p{color:#516872;margin-top:8px}.hero{padding:27px 0 23px}.hero .row{flex-wrap:wrap}
+button,select{cursor:pointer;background:white;font:600 14px system-ui;color:#18323a;border:1px solid #c7d4d2;border-radius:9px;padding:10px 13px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f79857;outline-offset:2px}
+button:hover{filter:brightness(.95)}.primary{background:#09695e;color:white;border-color:#09695e}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}section,details{border-radius:18px;background:white;padding:23px;border:1px solid #d8e1de;min-width:0}
+.dark{color:white;background:#0d252f;border-color:#0d252f;display:flex;flex-direction:column;overflow:hidden}
+.dark .tag,.dark small,.dark p{color:#aac4c9}
+.dark .pill{color:#9df2d4;border:1px solid #37635e;background:#163a3c;border-radius:20px;padding:4px 11px;font-size:12px}
+#view{width:100%;margin:12px auto;display:block;max-height:430px;min-height:180px}
+#answer{font-size:25px;font-weight:600;letter-spacing:-1px;color:#adf4da;line-height:1.2}
+#note{min-height:42px;font-size:14px;line-height:1.45}.sub{color:#5d7379;font-size:14px;line-height:1.45}
+.stats{border-top:1px solid #31505a;display:grid;grid-template-columns:repeat(3,1fr);padding-top:16px;margin-top:auto}
+.stats strong{font-size:23px;display:block;font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-direction:column;gap:14px}.controls p{margin:0}.wrap{flex-wrap:wrap}
+.pair{border-bottom:1px solid #e6eceb;padding:7px 0;gap:9px}.pair select{padding:6px 11px}
+.pair .src{font-weight:700;width:23px}.pair label{display:flex;align-items:center;gap:4px}
+.pair input{margin:0 3px 0 0}.query{background:#edf6f1}.pair .check{padding:4px 10px;border:none;border-radius:6px;font-size:13px}
+input{accent-color:#117566}input[type=range]{width:100%;min-width:50px;flex:1}
+.actions>*{flex:1;white-space:nowrap}#report{padding:12px;border-radius:9px;background:#f1f5f2;min-height:45px;color:#214f48;font-size:14px}
+.secondary{margin-top:18px}.rates{display:grid;grid-template-columns:20px minmax(0,1fr) 55px;gap:10px;align-items:center;padding-top:10px}
+.rates b{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}.dots{display:grid;grid-template-columns:repeat(32,1fr);gap:2px}
+.dots i{border-radius:3px;display:block;height:16px}.line{padding-bottom:10px;border-bottom:1px solid #e2e8e6;margin-bottom:12px}
+details{margin:18px 0 35px}summary{cursor:pointer;font-weight:600}details p{max-width:85ch}.highlight{color:#b4f1d8}
+@media(max-width:820px){.grid{grid-template-columns:1fr}section,details{padding:16px}header{height:60px}.hero{padding:20px 0}main,header{width:94%}#view{max-height:310px}.hero .push{margin-left:0}header .push{display:none}.row{gap:8px}.pair{gap:7px}button{padding:10px}.stats strong{font-size:19px}#answer{font-size:22px}}
+</style></head>
+<body><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#09695e"/><g stroke="#c5ffe8" stroke-width="1.6"><path d="M9 10L18 17L9 26M18 17L27 8M18 17L27 25" fill="none"/><g fill="#c5ffe8"><circle cx="9" cy="10" r="2"/><circle cx="9" cy="26" r="2"/><circle cx="18" cy="17" r="3"/><circle cx="27" cy="8" r="2"/><circle cx="27" cy="25" r="2"/></g></g></svg><strong>NeuroGenesis</strong><span class="tag">Lab 02</span><small class="push">Offline simulation · RTX 3090 checkpoint</small></header>
+<main><div class="hero"><div class="row"><h1>Learn the missing link</h1><div class="row push"><select id="size" aria-label="Channels"><option value="4">4 channels</option><option value="6">6 channels</option><option value="8">8 channels</option></select><button id="new">New puzzle</button></div></div>
+<p>Teach the circuit a few pairs. Can it predict the one you leave out?</p></div>
+<div class="grid">
+<section class="dark">
+<div class="row"><span class="tag">Replayed connections</span><span id="status" class="pill push"></span></div>
+<svg id="view" role="img" aria-label="Solid paths are recalled associations. Dashes show a prediction."></svg>
+<div id="answer"></div><p id="note"></p>
+<div class="stats"><div><small>Reward trials</small><strong id="steps"></strong></div><div><small>Active cells</small><strong id="slots"></strong></div><div><small>Evictions</small><strong id="lost"></strong></div></div>
+</section>
+<section class="controls"><div class="row"><h2>Teaching set</h2><button class="push" id="clear">Clear memory</button></div>
+<p class="sub">Choose a response for each cue. Uncheck a pair to hide it. Edits take effect when you train.</p>
+<div id="pairs"></div>
+<div class="row actions"><button class="primary" id="train">Train selected</button><button id="reveal">Check answer</button></div>
+<div class="row actions"><button id="teach">Teach queried pair</button><button id="flip">Add exception</button></div>
+<div id="report" role="status"></div>
+</section></div>
+<div class="grid secondary">
+<section><div class="row line"><h2>Spiking responses</h2><small class="push">32 cells per action</small></div>
+<div id="rates"></div><p class="sub">Darker cells fired more often over eight ticks. Percentages show the normalised scores for the current cue.</p></section>
+<section class="controls"><h2>Working memory</h2>
+<div class="row"><label for="delay">Cue delay</label><input id="delay" type="range" min="0" max="160" value="128"><output id="ticks"></output></div>
+<label><input id="loop" type="checkbox" checked> Keep the context active with a three-cell loop</label>
+<label><input id="cap" type="checkbox"> Restrict memory to four binding cells</label>
+<p class="sub">Switch off the loop and shorten the delay to see when recall returns. Changing capacity retrains the selected pairs from scratch.</p></section>
+</div>
+<details><summary>What the simulation learns</summary>
+<p>Each pair has two cues attached to the same object. A new combination of object and context recruits a binding cell. Reward strengthens its chosen response and negative feedback suppresses that channel. If the pool fills, it expands up to its limit, then replaces the least recently trained entry.</p>
+<p>The solid curves come from replaying these responses. A second circuit with 225 shared parameters trained on an RTX 3090 estimates the missing action from the replay counts. It stays frozen while you teach the first circuit. The demo uses its real weights and a separate browser random stream.</p>
+<p>Try adding an exception. The prediction stays the same until you teach the changed pair. Silent memory and low confidence are displayed explicitly. These synthetic tasks assume a strong tendency toward one-to-one mappings. Confidence can be wrong, especially when that assumption fails.</p>
+</details></main>
+<script>const weights={"pre.weight":[[-1.4479478597640991,1.2240774631500244,1.7802226543426514,0.08775358647108078,1.061963438987732],[-0.40411731600761414,0.012342399917542934,-0.3519410192966461,-0.038008809089660645,-0.18382056057453156],[0.37722620368003845,-0.3876613974571228,-0.5947654247283936,-0.49182283878326416,-0.27089381217956543],[1.2448973655700684,0.0986400842666626,-1.6871399879455566,0.2342085838317871,0.5257920622825623],[0.717168390750885,0.08570687472820282,-1.5625172853469849,0.9628041982650757,-0.13530796766281128],[0.14051777124404907,0.880540668964386,-1.3074008226394653,-0.11508046835660934,3.1879892349243164],[-0.4307073950767517,0.7976558804512024,0.3552597761154175,-0.07652813196182251,-2.234973669052124],[2.9309816360473633,-0.45414912700653076,-1.4313262701034546,0.8259587287902832,-1.3785672187805176],[0.12436693161725998,-0.02323725074529648,-0.14331470429897308,-0.3460666835308075,-0.44039851427078247],[-0.7329519391059875,0.24496114253997803,1.820687174797058,-0.1749373823404312,-0.9125211834907532],[1.3443865776062012,-0.28615474700927734,-1.4588162899017334,0.521056592464447,0.12968896329402924],[0.5018693208694458,-0.6019788980484009,-0.6615172624588013,-0.3792438209056854,-0.8327288627624512],[-0.45854076743125916,0.03973787650465965,0.22412914037704468,0.19841523468494415,-0.450697660446167],[0.12894831597805023,0.06147737056016922,-0.2854944169521332,0.14546339213848114,-0.2663609981536865],[1.3572801351547241,-0.33931925892829895,-0.9595110416412354,0.4875589609146118,-1.1374406814575195],[3.8034582138061523,-0.677382230758667,-2.1354446411132812,0.8655069470405579,-1.6624404191970825],[-0.6373800039291382,0.978411853313446,0.9072765707969666,0.025123942643404007,1.9552956819534302],[0.49507981538772583,-0.6888641119003296,-0.7329695820808411,-0.28497201204299927,-0.3631095290184021],[-1.242856502532959,1.0925887823104858,1.511714220046997,-0.09833162277936935,1.8287733793258667],[-1.4693222045898438,0.9927478432655334,2.0966596603393555,0.14901316165924072,1.6351476907730103],[0.9620089530944824,0.7253937721252441,-1.2008548974990845,0.01962125673890114,2.6267759799957275],[-0.626372218132019,-0.09194543957710266,2.8736026287078857,0.19650845229625702,0.20221155881881714],[-1.049072504043579,0.23044274747371674,2.212908983230591,-0.5162683129310608,-0.2704845368862152],[-0.08800903707742691,-0.14778418838977814,-0.04557517170906067,-0.17169973254203796,0.2159465253353119],[-1.1099052429199219,0.35401439666748047,0.7488682270050049,0.15869124233722687,0.054632965475320816],[-0.09100737422704697,0.07939757406711578,-0.104001484811306,-0.03172888234257698,-0.005580373108386993],[2.5678606033325195,-0.49617674946784973,-1.475486397743225,1.0855382680892944,-1.5939024686813354],[-0.05811144411563873,-0.1526121348142624,-0.4917851388454437,-0.02670782245695591,0.24117490649223328],[1.3013454675674438,-0.24231553077697754,-1.4757440090179443,0.8822082877159119,-0.13047108054161072],[-1.3369933366775513,-0.47229573130607605,5.816201210021973,0.2725367248058319,1.2419779300689697],[1.0795390605926514,-0.2392154186964035,-1.8938640356063843,0.9764412045478821,0.7160483598709106],[-1.0445913076400757,-0.0028551833238452673,2.2763569355010986,0.21528345346450806,-0.1596151441335678]],"pre.bias":[0.0658305212855339,-0.3889191448688507,-0.5981312394142151,0.14377571642398834,-0.030477050691843033,-0.5352177619934082,-0.20156796276569366,-0.23863790929317474,0.12616853415966034,0.2576657831668854,0.2474619746208191,-0.34739950299263,0.07745219767093658,-0.28415167331695557,0.04285358637571335,-0.14190781116485596,0.2760525643825531,-0.558721125125885,0.36314862966537476,0.19240215420722961,-0.43280407786369324,-0.18840497732162476,0.5212493538856506,0.15694622695446014,0.74981689453125,0.06416104733943939,-0.3506653606891632,-0.01491375733166933,-0.2050245702266693,-0.17311415076255798,-0.057244058698415756,-0.1438920646905899],"post.weight":[[-0.9474305510520935,0.13993363082408905,0.057551562786102295,0.49326083064079285,0.7086248397827148,1.5325822830200195,-0.21396559476852417,1.8844283819198608,-0.07267728447914124,-0.6060658693313599,0.8481448888778687,0.13688868284225464,-0.02583172731101513,-0.05408148095011711,0.733932614326477,0.8831422328948975,-0.4721812605857849,0.030563335865736008,-0.915576159954071,-1.0594149827957153,1.4109675884246826,-1.4779043197631836,-1.0083683729171753,-0.11345068365335464,-0.5789873003959656,-0.007493946701288223,2.0346179008483887,-0.09349014610052109,1.013447880744934,-2.5836281776428223,0.9693053960800171,-1.1907038688659668]],"post.bias":[-0.1851659119129181]};</script>
+<script>'use strict';
+// The shared local predictor uses float32 currents and eight soft-reset LIF ticks.
+// Each candidate has its own population. The 225 parameters are tied across them.
+function predict(weights,links,source){
+  const n=links.length, row=links[source];
+  const sum=xs=>xs.reduce((a,b)=>a+b,0);
+  const col=links.map((_,j)=>sum(links.map(line=>line[j])));
+  const global=[sum(row),sum(col),sum(col.map(x=>Math.max(0,x-1)))].map(x=>x/n);
+  const f=Math.fround;
+  const dot=(w,x,b)=>w.reduce((s,a,i)=>f(s+f(a*f(x[i]))),b);
+  const cells=[];
+  const raw=col.map((d,i)=>{
+    const x=[row[i],d,...global];
+    const count=weights['pre.weight'].map((w,j)=>{
+      const u=dot(w,x,weights['pre.bias'][j]);
+      let voltage=0, spikes=0;
+      for(let t=0;t<8;t++){
+        voltage=f(f(f(.8)*voltage)+u);
+        if(voltage>=1){spikes++;voltage=f(voltage-1);}
+      }
+      return spikes;
+    });
+    cells.push(count);
+    const v=dot(weights['post.weight'][0],count.map(c=>c/8),weights['post.bias'][0]);
+    return 1/(1+Math.exp(-v));
+  });
+  const probs=raw.map(x=>x/sum(raw));
+  return {cells,probs,best:probs.indexOf(Math.max(...probs))};
+}
+function ring(delay,enabled){
+  if(!enabled) return 1.14*.965**delay>.36;
+  let v=[0,0,0], last=[1,0,0];
+  for(let i=0;i<delay;i++){
+    v=v.map((z,j)=>last[j]?0:.72*z+1.14*last[(j+2)%3]);
+    last=v.map(z=>Number(z>=1));
+    v=v.map((z,j)=>last[j]?0:z);
+  }
+  return last.includes(1);
+}
+class Bank{
+  constructor(a,limit,seed=511){
+    this.a=a;this.limit=limit;this.slots=Math.min(limit,2);this.rows=[];
+    this.seed=seed;this.evicted=0;this.steps=0;this.wins=0;
+  }
+  random(){
+    this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;
+    return this.seed/4294967296;
+  }
+  find(ctx,obj,pulse){
+    return this.rows.find(r=>.58*Number(pulse&&ctx===r.ctx)+.58*Number(obj===r.obj)>=1);
+  }
+  train(ctx,obj,reward,pulse){
+    if(!pulse) return null;
+    this.steps++;
+    let r=this.find(ctx,obj,true);
+    if(!r){
+      if(this.rows.length===this.slots) this.slots=Math.min(this.limit,this.slots*2);
+      let order=Array.from({length:this.a},()=>this.random());
+      if(this.rows.length===this.limit){
+        const i=this.rows.indexOf(this.rows.reduce((a,b)=>a.age<b.age?a:b));
+        order=this.rows[i].order;this.rows.splice(i,1);this.evicted++;
+      }
+      r={ctx,obj,order,w:Array(this.a).fill(0)};this.rows.push(r);
+    }
+    r.age=this.steps;
+    let a=r.w.findIndex(x=>x>=1);
+    if(a<0){
+      const scores=r.order.map((p,j)=>p-(r.w[j]<0?100:0));
+      a=scores.indexOf(Math.max(...scores));
+    }
+    const ok=reward(a);
+    if(!ok&&r.w[a]>=1) r.w=r.w.map(x=>Math.max(0,x));
+    r.w[a]=Math.min(1.12,Math.max(-.65,r.w[a]+(ok?1:-1)*2.1*.93**3));
+    this.wins+=Number(ok);
+    return {action:a,ok};
+  }
+  read(c,o,pulse){
+    const row=this.find(c,o,pulse);
+    return row?row.w.findIndex(v=>v>=1):-1;
+  }
+  replay(pulse){
+    const links=Array.from({length:this.a},()=>Array(this.a).fill(0));
+    for(let i=0;i<this.a;i++){
+      const left=this.read(0,i,pulse),right=this.read(1,i,pulse);
+      if(left>=0&&right>=0)links[left][right]++;
+    }
+    return links;
+  }
+}
+if(typeof module!=='undefined')module.exports={predict,ring,Bank};
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const letter=i=>String.fromCharCode(65+i);
+const pct=p=>(100*p).toFixed(1)+'%';
+let n, bank, targets, chosen, query, output, evidence, pulse;
+function fresh(){
+  bank=new Bank(n,$('cap').checked?4:2*n);
+}
+function report(s){$('report').textContent=s;}
+function diagram(){
+  const h=46+44*n, y=i=>46+44*i;
+  const path=(i,j,hi,dashed=false)=>'<path d="M66 '+y(i)+' C185 '+y(i)+' 226 '+y(j)+' 344 '+y(j)+'" fill="none" stroke="'+(hi?'#adf4da':'#72a5b7')+'" stroke-width="'+(hi?3.5:2)+'" '+(dashed?'stroke-dasharray="6 6"':'')+'/>';
+  const badge=(i,x,label,hi)=>'<circle cx="'+x+'" cy="'+y(i)+'" r="15" fill="'+(hi?'#adf4da':'#193a45')+'" stroke="'+(hi?'#95edd0':'#527887')+'"/><text x="'+x+'" y="'+(y(i)+5)+'" text-anchor="middle" fill="'+(hi?'#0c312b':'#d6ecf1')+'" font-size="15" font-weight="600">'+label+'</text>';
+  const guess=output.best, confident=output.probs[guess]>=.75;
+  let svg='<g font-size="10" letter-spacing="1.5" text-anchor="middle" fill="#a2c2cc"><text x="50" y="13">CUE</text><text x="360" y="13">ACTION</text></g>';
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    if(evidence[i][j])svg+=path(i,j,i===query);
+  }
+  if(confident&&!evidence[query][guess])svg+=path(query,guess,true,true);
+  for(let i=0;i<n;i++)svg+=badge(i,50,i+1,i===query)+badge(i,360,letter(i),confident&&guess===i);
+  $('view').setAttribute('viewBox','0 0 410 '+h);
+  $('view').innerHTML=svg;
+}
+function render(){
+  const delay=+$('delay').value;
+  $('ticks').textContent=delay+' ticks';
+  pulse=ring(delay,$('loop').checked);
+  evidence=bank.replay(pulse);
+  output=predict(weights,evidence,query);
+  const known=evidence[query].some(Boolean);
+  const best=output.best, sure=output.probs[best]>=.75;
+  const empty=!evidence.flat().some(Boolean);
+  $('status').textContent=!pulse?'Context lost':empty?'No pairs':known?'Recalled':sure?'Inferred':'Uncertain';
+  const unique=output.probs.filter(x=>x===output.probs[best]).length===1;
+  $('answer').textContent='Cue '+(query+1)+' → '+(unique?letter(best)+' · '+pct(output.probs[best]):'uncertain');
+  $('note').textContent=!pulse?'The cue faded before the object arrived. Re-enable the loop to recover the stored links.':empty?'No complete pairs available for replay.':known?'The solid line follows a pair already in memory.':sure?'The dashed line is a prediction from the other pairs. Check it against the hidden response.':'No action reaches 75%. Teach another pair to supply more evidence.';
+  $('steps').textContent=bank.steps;
+  $('slots').textContent=bank.rows.length+' / '+bank.slots;
+  $('lost').textContent=bank.evicted;
+  $('rates').innerHTML=output.cells.map((counts,i)=>'<div class="rates"><span>'+letter(i)+'</span><div class="dots">'+counts.map(c=>'<i title="'+c+' spikes" style="background:rgba(9,113,99,'+(.085+.91*c/8)+')"></i>').join('')+'</div><b>'+pct(output.probs[i])+'</b></div>').join('');
+  diagram();
+}
+function rows(){
+  $('pairs').innerHTML=targets.map((v,i)=>'<div class="pair '+(i===query?'query':'')+'"><span class="src">'+(i+1)+'</span> → <select id="target'+i+'" aria-label="Response for cue '+(i+1)+'">'+targets.map((_,j)=>'<option value="'+j+'" '+(j===v?'selected':'')+'>'+letter(j)+'</option>').join('')+'</select><label><input id="use'+i+'" type="checkbox" '+(chosen[i]?'checked':'')+'>Train</label><button class="push check" id="ask'+i+'" aria-pressed="'+(i===query)+'">'+(i===query?'Querying':'Query')+'</button></div>').join('');
+  targets.forEach((v,i)=>{
+    $('target'+i).onchange=e=>{targets[i]=+e.target.value;report('Response edited. The circuit has received no feedback yet.');};
+    $('use'+i).onchange=e=>{chosen[i]=e.target.checked;report('Train selected rebuilds memory using the checked rows.');};
+    $('ask'+i).onclick=()=>{query=i;rows();render();report('Reading cue '+(i+1)+' with learning paused.');};
+  });
+}
+function teach(indices){
+  const before=bank.steps, wins=bank.wins;
+  const active=ring(+$('delay').value,$('loop').checked);
+  for(let t=0;t<n;t++)for(const i of indices){
+    bank.train(0,i,a=>a===i,active);
+    bank.train(1,i,a=>a===targets[i],active);
+  }
+  render();
+  report(!active?'The loop is off and the context faded. No training took place.':!indices.length?'No rows selected.':(bank.wins-wins)+' rewards from '+(bank.steps-before)+' trials. '+(bank.evicted?'Old cells were reused.':'Inspect the solid lines for recalled pairs.'));
+}
+function train(){
+  if(!ring(+$('delay').value,$('loop').checked)){
+    report('Context faded. Enable the loop or reduce the delay before training.');return;
+  }
+  fresh();teach(targets.map((_,i)=>i).filter(i=>chosen[i]));
+}
+function puzzle(first=false){
+  n=+$('size').value;
+  query=n-1;
+  targets=Array.from({length:n},(_,i)=>i);
+  for(let i=n-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [targets[i],targets[j]]=[targets[j],targets[i]];
+  }
+  if(first)targets=[2,0,3,1];
+  chosen=targets.map((_,i)=>i!==query);
+  $('loop').checked=true;$('cap').checked=false;
+  rows();train();
+  report('Cue '+n+' was left out of training. Check its predicted response or introduce an exception.');
+}
+$('train').onclick=train;
+$('new').onclick=$('size').onchange=()=>puzzle();
+$('clear').onclick=()=>{fresh();render();report('Binding cells cleared. The shared predictor stays trained.');};
+$('teach').onclick=()=>{
+  if(pulse){chosen[query]=true;rows();}
+  teach([query]);
+};
+$('flip').onclick=()=>{
+  const source=output.best;
+  targets[query]=(source+1)%n;chosen[query]=false;
+  rows();report('The correct action is now '+letter(targets[query])+'. Check the current answer, then teach the queried pair.');
+};
+$('reveal').onclick=()=>{
+  const p=output.probs[output.best];
+  const unique=output.probs.filter(v=>v===p).length===1;
+  const verdict=p<.75?(unique?'Uncertain. Top choice '+letter(output.best)+' at '+pct(p)+'.':'Uncertain. Several actions tied.'):output.best===targets[query]?'Correct.':'Incorrect.';
+  report(verdict+' The current target for cue '+(query+1)+' is '+letter(targets[query])+'. No weights changed.');
+};
+$('delay').oninput=$('loop').onchange=()=>{render();report('Frozen replay at the new delay. Training weights are unchanged.');};
+$('cap').onchange=()=>{
+  if(!pulse){$('cap').checked=!$('cap').checked;report('Restore the context before changing capacity.');return;}
+  train();
+};
+puzzle(true);
+</script>
+</body></html>

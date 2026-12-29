@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroGenesis · Adaptive memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f38;background:#f3f5f2;font:15px/1.5 system-ui,sans-serif}
+main,header{width:min(1140px,94%);margin:auto}header,.row,.pair{display:flex;align-items:center;gap:12px}
+header{height:74px;border-bottom:1px solid #d5dedb}header strong{font-size:21px;letter-spacing:-.9px}
+header svg{width:34px}.push{margin-left:auto}.tag,label,small{font-size:13px;color:#516872}
+.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.55px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.55px}
+p{color:#516872;margin-top:8px}.hero{padding:27px 0 23px}.hero .row{flex-wrap:wrap}
+button,select{cursor:pointer;background:white;font:600 14px system-ui;color:#18323a;border:1px solid #c7d4d2;border-radius:9px;padding:10px 13px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f79857;outline-offset:2px}
+button:hover{filter:brightness(.95)}.primary{background:#09695e;color:white;border-color:#09695e}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}section,details{border-radius:18px;background:white;padding:23px;border:1px solid #d8e1de;min-width:0}
+.dark{color:white;background:#0d252f;border-color:#0d252f;display:flex;flex-direction:column;overflow:hidden}
+.dark .tag,.dark small,.dark p{color:#aac4c9}
+.dark .pill{color:#9df2d4;border:1px solid #37635e;background:#163a3c;border-radius:20px;padding:4px 11px;font-size:12px}
+#view{width:100%;margin:12px auto;display:block;max-height:430px;min-height:180px}
+#answer{font-size:25px;font-weight:600;letter-spacing:-1px;color:#adf4da;line-height:1.2}
+#note{min-height:42px;font-size:14px;line-height:1.45}.sub{color:#5d7379;font-size:14px;line-height:1.45}
+.stats{border-top:1px solid #31505a;display:grid;grid-template-columns:repeat(3,1fr);padding-top:16px;margin-top:auto}
+.stats strong{font-size:23px;display:block;font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-direction:column;gap:14px}.controls p{margin:0}.wrap{flex-wrap:wrap}
+.pair{border-bottom:1px solid #e6eceb;padding:7px 0;gap:9px}.pair select{padding:6px 11px}
+.pair .src{font-weight:700;width:23px}.pair label{display:flex;align-items:center;gap:4px}
+.pair input{margin:0 3px 0 0}.query{background:#edf6f1}.pair .check{padding:4px 10px;border:none;border-radius:6px;font-size:13px}
+input{accent-color:#117566}input[type=range]{width:100%;min-width:50px;flex:1}
+.actions>*{flex:1;white-space:nowrap}#report{padding:12px;border-radius:9px;background:#f1f5f2;min-height:45px;color:#214f48;font-size:14px}
+.secondary{margin-top:18px}.rates{display:grid;grid-template-columns:20px minmax(0,1fr) 55px;gap:10px;align-items:center;padding-top:10px}
+.rates b{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}.dots{display:grid;grid-template-columns:repeat(32,1fr);gap:2px}
+.dots i{border-radius:3px;display:block;height:16px}.line{padding-bottom:10px;border-bottom:1px solid #e2e8e6;margin-bottom:12px}
+details{margin:18px 0 35px}summary{cursor:pointer;font-weight:600}details p{max-width:85ch}.highlight{color:#b4f1d8}
+@media(max-width:820px){.grid{grid-template-columns:1fr}section,details{padding:16px}header{height:60px}.hero{padding:20px 0}main,header{width:94%}#view{max-height:310px}.hero .push{margin-left:0}header .push{display:none}.row{gap:8px}.pair{gap:7px}button{padding:10px}.stats strong{font-size:19px}#answer{font-size:22px}}
+</style></head>
+<body><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#09695e"/><g stroke="#c5ffe8" stroke-width="1.6"><path d="M9 10L18 17L9 26M18 17L27 8M18 17L27 25" fill="none"/><g fill="#c5ffe8"><circle cx="9" cy="10" r="2"/><circle cx="9" cy="26" r="2"/><circle cx="18" cy="17" r="3"/><circle cx="27" cy="8" r="2"/><circle cx="27" cy="25" r="2"/></g></g></svg><strong>NeuroGenesis</strong><span class="tag">Lab 02</span><small class="push">Offline simulation · RTX 3090 checkpoint</small></header>
+<main><div class="hero"><div class="row"><h1>Learn the missing link</h1><div class="row push"><select id="size" aria-label="Channels"><option value="4">4 channels</option><option value="6">6 channels</option><option value="8">8 channels</option></select><button id="new">New puzzle</button></div></div>
+<p>Teach the circuit a few pairs. Can it predict the one you leave out?</p></div>
+<div class="grid">
+<section class="dark">
+<div class="row"><span class="tag">Replayed connections</span><span id="status" class="pill push"></span></div>
+<svg id="view" role="img" aria-label="Solid paths are recalled associations. Dashes show a prediction."></svg>
+<div id="answer"></div><p id="note"></p>
+<div class="stats"><div><small>Reward trials</small><strong id="steps"></strong></div><div><small>Active cells</small><strong id="slots"></strong></div><div><small>Evictions</small><strong id="lost"></strong></div></div>
+</section>
+<section class="controls"><div class="row"><h2>Teaching set</h2><button class="push" id="clear">Clear memory</button></div>
+<p class="sub">Choose a response for each cue. Uncheck a pair to hide it. Edits take effect when you train.</p>
+<div id="pairs"></div>
+<div class="row actions"><button class="primary" id="train">Train selected</button><button id="reveal">Check answer</button></div>
+<div class="row actions"><button id="teach">Teach queried pair</button><button id="flip">Add exception</button></div>
+<div id="report" role="status"></div>
+</section></div>
+<div class="grid secondary">
+<section><div class="row line"><h2>Spiking responses</h2><small class="push">32 cells per action</small></div>
+<div id="rates"></div><p class="sub">Darker cells fired more often over eight ticks. Percentages show the normalised scores for the current cue.</p></section>
+<section class="controls"><h2>Working memory</h2>
+<div class="row"><label for="delay">Cue delay</label><input id="delay" type="range" min="0" max="160" value="128"><output id="ticks"></output></div>
+<label><input id="loop" type="checkbox" checked> Keep the context active with a three-cell loop</label>
+<label><input id="cap" type="checkbox"> Restrict memory to four binding cells</label>
+<p class="sub">Switch off the loop and shorten the delay to see when recall returns. Changing capacity retrains the selected pairs from scratch.</p></section>
+</div>
+<details><summary>What the simulation learns</summary>
+<p>Each pair has two cues attached to the same object. A new combination of object and context recruits a binding cell. Reward strengthens its chosen response and negative feedback suppresses that channel. If the pool fills, it expands up to its limit, then replaces the least recently trained entry.</p>
+<p>The solid curves come from replaying these responses. A second circuit with 225 shared parameters trained on an RTX 3090 estimates the missing action from the replay counts. It stays frozen while you teach the first circuit. The demo uses its real weights and a separate browser random stream.</p>
+<p>Try adding an exception. The prediction stays the same until you teach the changed pair. Silent memory and low confidence are displayed explicitly. These synthetic tasks assume a strong tendency toward one-to-one mappings. Confidence can be wrong, especially when that assumption fails.</p>
+</details></main>
+<script>const weights=__WEIGHTS__;</script>
+<script>__CIRCUIT__</script>
+<script>__INTERFACE__</script>
+</body></html>

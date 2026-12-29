@@ -1,5 +1,25 @@
 # Roadmap
 
+## Current evidence
+
+- [Lab 01](../LAB.md) demonstrates delayed reward learning in a fixed circuit. The [counterbalanced audit](../validate/RESULTS.md) found that an explicit sharing rule gave the same benefit to a simple table.
+- [Lab 02](../adaptive/RESULTS.md) demonstrates bounded growth, long-delay recall and transfer on synthetic mappings. It executes a supplied sequence of steps. Selecting a plan independently remains open.
+- The memory retained all six older associations with twelve slots after learning six more. With eight slots, only two older associations remained per world. Scaling is limited by the slot budget and the dense implementation.
+
+## Next experiment
+
+Can an agent decide when a new observation is worth requesting? The current predictor confidently missed every isolated hidden exception before feedback. In mixed eight-step tests, it got 381 of 512 final answers right. That gives the next experiment a specific failure to address.
+
+1. Freeze fresh worlds with predictable regime changes, unannounced exceptions, distractors and overlapping cues. Keep a separate development split.
+2. Give each agent the same limited number of opportunities to verify a response before committing to an answer. Include a zero-check condition.
+3. Compare a learned verification policy with random checks, a fixed confidence threshold, the explicit solver and a matched conventional network.
+4. Report accuracy at each feedback budget, costly wrong answers, abstentions, retained associations and end-to-end time. Record results for each seed.
+5. Increase scale only if the learned policy improves accuracy at the same feedback budget on unseen worlds. If it ties the simpler controls, document the tie and investigate the mechanism.
+
+## Longer-term research phases
+
+The phases below are research goals. Partial results in a later phase do not imply that earlier exit criteria have all been met.
+
 Each phase has exit criteria. Do not advance by appearance or intuition alone.
 
 ## Phase 0 — Audit and reproducibility

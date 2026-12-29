@@ -1,5 +1,7 @@
 # Delayed cue lab
 
+This is the original Lab 01 design. See the [transfer audit](validate/RESULTS.md) for missing-pair controls and the [adaptive memory lab](adaptive/README.md) for the next implementation.
+
 ## Reproduce
 
 Open index.html directly in a modern browser. Node 24 runs the following from the checkout without installing dependencies.

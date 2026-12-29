@@ -1,5 +1,17 @@
 # Experiments
 
+## Available evidence
+
+| Question | Implemented comparison | Where to inspect |
+|---|---|---|
+| Is local feedback necessary? | Trained versus zero learning rate in the original circuit | [Lab 01](../LAB.md) |
+| Can an association transfer to a missing cue? | Explicit sharing, a lookup table and rotated action labels | [Lab 01 validation](../validate/RESULTS.md) |
+| Does persistent activity preserve a cue? | Active loop versus decaying trace at 4, 40 and 128 ticks | [Lab 02 memory tests](../adaptive/RESULTS.md#memory-and-growth) |
+| Can the learner reuse a rule? | Missing links, hidden exceptions and supplied paths up to eight steps | [Lab 02 evaluation](../adaptive/RESULTS.md#frozen-tests) |
+| What happens when memory fills? | Equal experience in pools of 8 or 12 slots and a separate growth sweep | [Lab 02 implementation](../adaptive/experiment.py) |
+
+The catalogue below proposes broader experiments. The current tasks only test parts of it. In particular, executing a supplied path does not test next-event prediction or independent planning.
+
 ## Experimental rules
 
 1. State the hypothesis before running the experiment.

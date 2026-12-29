@@ -1,3 +1,9 @@
 NeuroGenesis.html
 local-results.json
 brain-*.json
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+adaptive/quick.json
+adaptive/local-*.json

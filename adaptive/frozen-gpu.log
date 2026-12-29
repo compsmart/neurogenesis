@@ -1,0 +1,11 @@
+NGDATA {"actions": 4, "batch": 512, "changes": 0}
+NGDATA {"actions": 4, "batch": 8192, "changes": 0}
+NGDATA {"actions": 6, "batch": 512, "changes": 0}
+NGDATA {"actions": 8, "batch": 512, "changes": 0}
+NGDATA {"actions": 16, "batch": 512, "changes": 0}
+NGDATA {"actions": 32, "batch": 512, "changes": 0}
+NGDATA {"pos": 0, "payload": "eNqtlk9rI0cQxb+KmWu0orr+l26BkLCXPSwhBEIwWmnwDpGsZUb2rjH67qmWrLAzsskafBJTLVXX+/XrN3ps1u19t2qbRfPhj/e/vP/56rf2112/aq8+/v7nFUFAM2v2Wfic38C5zMtPq7uCnNWhbdfNIggAocyafvd1aBZ/PTbLZsGz5rZZSMFZ8+lh32YdAWDWrHbbL92mvd5mBeYeoIUiAosZu9b1vm9X+2bx2Gy7Yehub566rLtT/fiw7b7VnVly1+3y9uGpvNx+6m7udnd1N+babLPphm6Xk5RSDvW7"}
+NGDATA {"pos": 300, "payload": "367bvt/1dfOcZt2ujuvD9erz8vam9nyacdl3Q9abBYHVDYc60fCl+yc5lTk6mrCFilhB5/901QZztFSTsrh4idBUdb/cdOvl/rTMLsoqucAMRpYcd5v79jgTKiKWABKGEgx0OMy+45n9/geogbBIqiUKdX8e6KnNmejp6QmpkdCZ6WnhO6icokZUcwQeY+U5GxA7iRdhDGvfgf8QaI4il6QppRhzukNSWeiUtKdYgXDSVKs8RR2epA0dSo5lMmadFfNwVDUU5DNqvbCu8InkmDSiqwDmaVcbv9a6+rJ1xUeQ"}
+NGDATA {"pos": 600, "payload": "Y4IY5+GAhEhuGkIFf5jxs2YmcNA0Xe2EVHyKGPN6JmIuhnmqcuFmE60JQO6BTDq2M+ehljAlDHI9I/YLxKWo8gVjz9/loVvunH72VzOmlxnDiLHRW6ZDpFbOWKNEBjLlyawQIaJpver4CU4Hz1xIvfWIa7SMcJJ6njmCZjjgGWe5tKy5wjOeFRIRKCXyk/AN41bHPMnflKfk1fdI2wuR4RSoBDtkFicx44u0jaxpgGVEpJWcxkDzaicNDtYoHGegFc00A4wjcEyU5iVvhGaG1JiRYq92qMHLRHUStW9KFChf"}
+NGDATA {"pos": 900, "payload": "TflyshRFU6AGXtKjiTMoygSoAERRg5LgM30nPE0zruFocbDD4e9ZU0fZPxx5LPf1T8S+v2sPh38BkJtlcw=="}
+NGDATA {"digest": "25189cb96811de73eafec59f847a0421b900546b5c0946b643ded71ec7a6b16d"}

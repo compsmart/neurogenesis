@@ -1,0 +1,148 @@
+{
+  "device": "CPU",
+  "torch": "2.5.1+cpu",
+  "seed": 9300201,
+  "rows": [
+    {
+      "a": 4,
+      "n": 512,
+      "bytes": 2000,
+      "compile_ms": 0.5850235002071713,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 451,
+        "many": 512,
+        "ambiguous": 244,
+        "collision": 111
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 4.711520399996516,
+        "compiled": 0.13094429996272083,
+        "validated": 0.2914916999543493,
+        "solver": 0.13026349997744546
+      }
+    },
+    {
+      "a": 4,
+      "n": 8192,
+      "bytes": 2000,
+      "compile_ms": 0.6427319999602332,
+      "correct": {
+        "missing": 8192,
+        "direct": 8192,
+        "mixed": 7353,
+        "many": 8192,
+        "ambiguous": 4139,
+        "collision": 2004
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 49152,
+      "ms": {
+        "spike": 84.57571950020792,
+        "compiled": 1.2660129998494085,
+        "validated": 2.6932844998555083,
+        "solver": 1.4107669999248174
+      }
+    },
+    {
+      "a": 6,
+      "n": 512,
+      "bytes": 5488,
+      "compile_ms": 1.3356085000850726,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 461,
+        "many": 512,
+        "ambiguous": 258,
+        "collision": 94
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 4.554689599990525,
+        "compiled": 0.11673439994410728,
+        "validated": 0.2613318999465264,
+        "solver": 0.1349797999864677
+      }
+    },
+    {
+      "a": 8,
+      "n": 512,
+      "bytes": 11664,
+      "compile_ms": 3.5866414996235108,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 463,
+        "many": 512,
+        "ambiguous": 250,
+        "collision": 73
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 6.6246866999790655,
+        "compiled": 0.13690910000150325,
+        "validated": 0.3668128000754223,
+        "solver": 0.18004579997068504
+      }
+    },
+    {
+      "a": 16,
+      "n": 512,
+      "bytes": 78608,
+      "compile_ms": 31.48987050008145,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 451,
+        "many": 512,
+        "ambiguous": 260,
+        "collision": 38
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 17.67012230002365,
+        "compiled": 0.200308999956178,
+        "validated": 1.027336999959516,
+        "solver": 0.24596960001872503
+      }
+    },
+    {
+      "a": 32,
+      "n": 512,
+      "bytes": 574992,
+      "compile_ms": 389.4661609997456,
+      "correct": {
+        "missing": 512,
+        "direct": 512,
+        "mixed": 470,
+        "many": 512,
+        "ambiguous": 266,
+        "collision": 20
+      },
+      "max_error": 0.0,
+      "decisions_changed": 0,
+      "comparisons": 3072,
+      "ms": {
+        "spike": 41.76876790006645,
+        "compiled": 0.5380741999942984,
+        "validated": 3.215256300063629,
+        "solver": 0.6302997999227955
+      }
+    }
+  ],
+  "parity": {
+    "match": true
+  }
+}

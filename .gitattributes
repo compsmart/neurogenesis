@@ -1,0 +1,5 @@
+# The archived traces include hashes of source files. Keep them reproducible on Windows.
+brain.js text eol=lf
+adaptive/** text eol=lf
+validate/** text eol=lf
+NeuroGenesis-Adaptive.html text eol=lf
