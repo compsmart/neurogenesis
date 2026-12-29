@@ -15,11 +15,15 @@ This is a falsifiable research question, not a claim that a human brain has been
 - **Reproducibility:** record seeds, configurations, code revisions, datasets and metrics.
 - **Biological humility:** distinguish inspired abstractions from validated neuroscience.
 
-## Current status
+## Run the delayed cue experiment
 
-An earlier browser prototype, referred to in project discussions as **v0.2**, explored recurrent cells, weighted connections, distributed word associations, memory, reward modulation and plasticity. It was exploratory, not evidence of general intelligence. Its exact implementation and reproducibility should be audited before treating it as a baseline.
+Download and extract the repository, then open **index.html** in a browser. Click **Test all cues**, **Train 128 trials**, then **Change rule** and train again. Try disabling context retention. Save and load JSON to continue a run.
 
-**v1.0 is a proposed research architecture and has not yet been implemented or validated.** See the roadmap.
+The first working circuit uses 150 cells and 2,944 synapses. Motor spike counts select actions. A scalar reward changes eligible synapses. See the [model, results and limitations](LAB.md) and [per-seed measurements](results.json).
+
+Run `node --test test.js ui.test.js` and `node benchmark.js` with Node 24. Run `node build.js` to generate a standalone demo that trains on launch.
+
+Both [original prototypes](legacy/) are archived. They used text retrieval for answers. This new experiment demonstrates a bounded association task. The wider v1.0 research architecture remains a proposal.
 
 ## Proposed architecture
 

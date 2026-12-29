@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroGenesis · Learning lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#182e32;font:15px/1.5 system-ui,sans-serif}
+main,header{max-width:1220px;margin:auto;padding:20px 24px}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #ced8d4}header strong{font-size:21px;letter-spacing:-1px}
+.push{margin-left:auto}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.1;margin:10px 0}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.03em}p{margin:6px 0 18px;color:#506467}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:#05735d}
+button,select{padding:10px 14px;border:1px solid #c9d5d0;border-radius:9px;background:white;cursor:pointer;font-weight:550}
+button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:default}
+.primary{background:#116956;color:white;border-color:#116956}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin:16px 0}
+section{background:white;border:1px solid #d9e1dc;border-radius:18px;padding:21px;min-width:0}
+.dark{background:#10242d;color:white;display:flex;flex-direction:column;border:0}
+small,.label{color:#58716f;font-size:13px}.label{font:600 11px monospace;text-transform:uppercase;letter-spacing:1.4px}
+.dark small,.dark .label{color:#abc2cc}
+canvas{display:block;width:100%}#net{height:310px;cursor:crosshair}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid #36505a;padding-top:15px;margin-top:auto}
+.metrics b{font-size:24px;display:block;font-weight:550;font-variant-numeric:tabular-nums}
+#badge{color:#97f0c9;background:#21423f;padding:4px 10px;border-radius:20px}
+.cue{background:#eff4ef;padding:14px;border-radius:13px;margin-bottom:15px}
+#symbol{font-size:48px;line-height:1.1;color:#126855}#event{font-size:17px;font-weight:600}
+.vote{display:grid;grid-template-columns:66px 1fr 32px;align-items:center;gap:8px;margin:10px 0}
+.track{background:#edf1ef;border-radius:9px;overflow:hidden;height:10px}i{display:block;height:100%;background:#94afa9}
+.win i{background:#0c8465}.win{font-weight:bold;color:#116956}
+#result{padding:8px 0 17px;font-size:17px;font-weight:600}
+.controls button{flex:auto}.field{display:grid;grid-template-columns:100px 1fr 45px;gap:8px;margin:12px 0}
+input{min-width:0}#chart{height:135px}summary{font-weight:600;cursor:pointer}
+#inspect{min-height:40px}#history{font:13px/1.9 monospace;white-space:pre-wrap}
+a{color:#116956}#note{min-height:22px;color:#126855}
+@media(max-width:840px){.grid{grid-template-columns:1fr}main,header{padding:12px}section{padding:15px}.metrics{grid-template-columns:1fr 1fr}#net{height:255px}button,select{font-size:14px;padding:9px}header .push{margin-left:0}}
+</style></head>
+<body>
+<header><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#116956"/><path d="M7 21L16 10L25 21M7 11L16 22L25 11" stroke="#adf5d7" stroke-width="2" fill="none"/><circle cx="16" cy="10" r="3" fill="white"/></svg><strong>NeuroGenesis</strong><span class="label">Lab 01</span>
+<div class="row push"><button id="save">Save brain</button><button id="load">Load</button><input type="file" hidden id="file" accept=".json"><button id="reset">Reset</button></div></header>
+<main>
+<div class="row"><div><h1>Delayed cue learning</h1><p>Can a spiking circuit learn which way to move after a signal disappears?</p></div>
+<div class="row push"><button id="step">One trial</button><button id="run">Run live</button><button id="train" class="primary">Train 128 trials</button></div></div>
+<div class="grid">
+<section class="dark">
+<div class="row"><span class="label">Circuit activity</span><small id="badge" class="push">Ready</small></div>
+<canvas id="net" aria-label="Cell activity during the last trial"></canvas>
+<small id="inspect">Select a cell to inspect its connections. White dots show spikes.</small>
+<div class="metrics"><div><small>Trials</small><b id="count">0</b></div><div><small>Last 32 wins</small><b id="wins">—</b></div><div><small>Test accuracy</small><b id="accuracy">—</b></div><div><small>Total spikes</small><b id="total">0</b></div></div>
+</section>
+<section>
+<h2>Last decision</h2>
+<div class="cue row"><div id="symbol">◇</div><div><div class="label">Context → shape</div><div id="event">Waiting for a trial</div></div></div>
+<div class="label">Motor spikes</div><div id="votes"></div><div id="result" aria-live="polite"></div>
+<div class="row controls"><button id="test" class="primary">Test all cues</button><button id="flip">Change rule</button><button id="sleep">Replay</button></div>
+<small>Test runs 24 trials with learning and exploration off. Changing the rule rotates the winning actions and clears recent history.</small>
+</section></div>
+<div class="grid"><section>
+<div class="row"><h2>Learning curve</h2><small class="push">Rolling 32 trials · chance 33%</small></div>
+<canvas id="chart"></canvas>
+<div id="note" role="status"></div>
+<details><summary>Recent experiences</summary><div id="history"></div></details>
+<hr style="border:0;border-top:1px solid #dde6df;margin:18px 0">
+<h2>Teach a response</h2>
+<p>Pick a cue and reward a direction. The circuit tries once and gets positive or negative feedback. Your lessons can conflict with the world's rule.</p>
+<div class="row"><select id="context" aria-label="Context"><option>Day</option><option>Night</option></select>
+<select id="shape" aria-label="Shape"><option>Circle</option><option>Triangle</option><option>Square</option><option>Diamond</option></select>
+<select id="target" aria-label="Rewarded action"><option>Left</option><option>Stay</option><option>Right</option></select><button id="teach">Teach once</button><button id="probe">Ask again</button></div>
+</section>
+<section><h2>Experiment controls</h2><div id="params"></div>
+<label><input type="checkbox" id="memory" checked> Retain context</label><br>
+<label><input type="checkbox" id="trace" checked> Update eligible synapses</label>
+<p><small>Delays are in 5 ms ticks. Dropout removes individual shape pulses. Set learning to zero before training for a frozen control.</small></p>
+<div class="row">Seed <input id="seed" type="number" style="width:95px" min="0" max="4294967295" value="42"><button id="new">New brain</button></div>
+</section></div>
+<section><details><summary>How to read this experiment</summary>
+<p>Start with Test all cues, train, and test again. Switch off Retain context to see whether performance survives. Restore context and change the rule to measure adaptation. Replay rehearses successful trials from the last 32 experiences.</p>
+<p>The four shapes and two contexts feed eight prewired groups of cells. Only motor connections learn. The circuit drawing samples wiring for clarity. Select a dot to see every link touching that cell. Each trial plays back the recorded decision spikes. The chart includes exploration and manual lessons. The test uses the world's rule and a different background pattern.</p>
+<a href="legacy/neurogenesis_brain_lab.html">Earlier text retrieval demo</a></details></section>
+</main><script src="brain.js"></script><script src="ui.js"></script></body></html>
